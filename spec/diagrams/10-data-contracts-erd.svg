@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Chronix — Data Contracts &amp; Schema Relationships">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="560" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — Data Contracts &amp; Schema Relationships</text>
+  <text x="32" y="60" class="t-sub">JSON Schema (draft 2020-12) entities, shared $defs, and evidence traceability across contracts/</text>
+  <line x1="32" y1="74" x2="1168" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="32" y="100" width="310" height="165" rx="8" fill="#1e293b" fill-opacity="0.88" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="187.0" y="122" text-anchor="middle" class="t-head">common.defs.schema.json</text>
+<text x="187.0" y="138" text-anchor="middle" class="t-body">SchemaVersion · TaskId · TraceId</text>
+<text x="187.0" y="152" text-anchor="middle" class="t-body">Timestamp (UTC + offset) · Url</text>
+<text x="187.0" y="166" text-anchor="middle" class="t-body">EvidenceRef · Evidence (ev_...)</text>
+<text x="187.0" y="180" text-anchor="middle" class="t-body">SearchRecord (TZ, query, filters)</text>
+<text x="187.0" y="194" text-anchor="middle" class="t-body">Unavailable {status, reason}</text>
+<text x="187.0" y="208" text-anchor="middle" class="t-body">RetrievableTimestamp / Integer</text>
+<rect x="420" y="100" width="340" height="175" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="590.0" y="122" text-anchor="middle" class="t-head">research-report.schema.json</text>
+<text x="590.0" y="138" text-anchor="middle" class="t-body">research_report_id (rr_...)</text>
+<text x="590.0" y="152" text-anchor="middle" class="t-body">task_id · trace_id · completed_at</text>
+<text x="590.0" y="166" text-anchor="middle" class="t-body">search_record ($ref SearchRecord)</text>
+<text x="590.0" y="180" text-anchor="middle" class="t-body">candidates[] ($ref RepositoryCandidate)</text>
+<text x="590.0" y="194" text-anchor="middle" class="t-body">rejected[] · ranking · partial · rate_limit</text>
+<text x="590.0" y="208" text-anchor="middle" class="t-body">evidence[] ($ref Evidence)</text>
+<rect x="835" y="100" width="333" height="185" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1001.5" y="122" text-anchor="middle" class="t-head">repository-candidate.schema.json</text>
+<text x="1001.5" y="138" text-anchor="middle" class="t-body">full_name · url · status</text>
+<text x="1001.5" y="152" text-anchor="middle" class="t-body">evidence_retrieved_at</text>
+<text x="1001.5" y="166" text-anchor="middle" class="t-body">activity (commits, releases, pushed_at)</text>
+<text x="1001.5" y="180" text-anchor="middle" class="t-body">community (stars, forks, issues)</text>
+<text x="1001.5" y="194" text-anchor="middle" class="t-body">license · dependencies · security</text>
+<text x="1001.5" y="208" text-anchor="middle" class="t-body">compatibility · scores · evidence_refs[]</text>
+<rect x="32" y="330" width="340" height="175" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="202.0" y="352" text-anchor="middle" class="t-head">evaluation-record.schema.json</text>
+<text x="202.0" y="368" text-anchor="middle" class="t-body">evaluation_id (eval_...) · task_id</text>
+<text x="202.0" y="382" text-anchor="middle" class="t-body">subject (candidate / approach)</text>
+<text x="202.0" y="396" text-anchor="middle" class="t-body">rubric_version · evaluated_at</text>
+<text x="202.0" y="410" text-anchor="middle" class="t-body">dimensions: 7 keys (Relevance..Execution)</text>
+<text x="202.0" y="424" text-anchor="middle" class="t-body">  each: result, evidence_refs[], rationale</text>
+<text x="202.0" y="438" text-anchor="middle" class="t-body">summary (counts per result)</text>
+<rect x="420" y="330" width="360" height="195" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="600.0" y="352" text-anchor="middle" class="t-head">memory-record.schema.json</text>
+<text x="600.0" y="368" text-anchor="middle" class="t-body">memory_id (mem_...) · class · scope</text>
+<text x="600.0" y="382" text-anchor="middle" class="t-body">topic · finding · failure_reason</text>
+<text x="600.0" y="396" text-anchor="middle" class="t-body">evidence_refs[] · provenance</text>
+<text x="600.0" y="410" text-anchor="middle" class="t-body">applies_to · versions_observed</text>
+<text x="600.0" y="424" text-anchor="middle" class="t-body">confidence (basis + evidence_count)</text>
+<text x="600.0" y="438" text-anchor="middle" class="t-body">last_verified · revalidate_after · secret_scan</text>
+<rect x="835" y="330" width="333" height="195" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1001.5" y="352" text-anchor="middle" class="t-head">Supporting API Contracts</text>
+<text x="1001.5" y="368" text-anchor="middle" class="t-body">chat-request / chat-response / stream-event</text>
+<text x="1001.5" y="382" text-anchor="middle" class="t-body">workspace-index / diagram (traceable)</text>
+<text x="1001.5" y="396" text-anchor="middle" class="t-body">agent-message (AgentTask / AgentResult / Plan)</text>
+<text x="1001.5" y="410" text-anchor="middle" class="t-body">experiment-record / cleanup-record</text>
+<text x="1001.5" y="424" text-anchor="middle" class="t-body">audit-event (hash chain) · llm-req/resp</text>
+<text x="1001.5" y="438" text-anchor="middle" class="t-body">error.schema.json · settings.schema.json</text>
+<line x1="342" y1="180" x2="420" y2="180" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="348.1" y="163.0" width="65.80000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="381.0" y="174.0" text-anchor="middle" class="t-edge">$ref defs</text>
+<line x1="760" y1="180" x2="835" y2="180" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="755.3" y="163.0" width="84.4" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="797.5" y="174.0" text-anchor="middle" class="t-edge">candidates[]</text>
+<line x1="190" y1="265" x2="190" y2="330" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="150.9" y="280.5" width="78.2" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="190.0" y="291.5" text-anchor="middle" class="t-edge">EvidenceRef</text>
+<line x1="342" y1="240" x2="420" y2="360" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="341.9" y="283.0" width="78.2" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="381.0" y="294.0" text-anchor="middle" class="t-edge">EvidenceRef</text>
+<line x1="372" y1="415" x2="420" y2="415" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="369.3" y="398.0" width="53.4" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="396.0" y="409.0" text-anchor="middle" class="t-edge">eval_id</text>
+<line x1="780" y1="425" x2="835" y2="425" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<rect x="752.9" y="408.0" width="109.2" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="807.5" y="419.0" text-anchor="middle" class="t-edge">task_id / exp_id</text>
+
+</svg>

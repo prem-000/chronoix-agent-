@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "diagram_id": "diag_01JE6A1B2C3D4E5F6G7H8J9K0M",
+  "version": 1,
+  "diagram_type": "architecture",
+  "title": "Chronix Local Runtime",
+  "mermaid_source": "flowchart LR\n  api[Hono API] --> fs[Read-Only FS Gateway]",
+  "nodes": [
+    {
+      "id": "api",
+      "label": "Hono API",
+      "node_type": "service",
+      "group_id": "runtime",
+      "evidence_refs": [
+        {
+          "evidence_id": "ev_01JE6A1B2C3D4E5F6G7H8J9K0P",
+          "locator": "src/api/server.ts:1-60",
+          "note": "Hono API gateway entrypoint"
+        }
+      ]
+    },
+    {
+      "id": "fs",
+      "label": "Read-Only FS Gateway",
+      "node_type": "module",
+      "group_id": "runtime",
+      "evidence_refs": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "api",
+      "target": "fs",
+      "relationship": "calls",
+      "evidence_refs": []
+    }
+  ],
+  "groups": [
+    {
+      "id": "runtime",
+      "label": "Local Runtime"
+    }
+  ],
+  "renderer_hints": {
+    "direction": "LR"
+  },
+  "created_at": "2026-12-03T16:30:00.000Z"
+}

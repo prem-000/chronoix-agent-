@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/evaluation-result.schema.json",
+  "title": "EvaluationCaseResult",
+  "type": "object",
+  "required": ["case_id", "passed", "duration_ms", "metrics", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "passed": { "type": "boolean" },
+    "duration_ms": { "type": "number", "minimum": 0 },
+    "metrics": {
+      "type": "array",
+      "items": { "$ref": "evaluation-metric.schema.json" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "evaluation-finding.schema.json" }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

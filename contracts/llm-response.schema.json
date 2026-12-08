@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/llm-response.schema.json",
+  "title": "LLMResponse",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "provider_id",
+    "model",
+    "content",
+    "usage",
+    "latency_ms",
+    "attempted_providers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "provider_id": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "content": { "type": "string" },
+    "finish_reason": {
+      "type": "string",
+      "enum": ["stop", "length", "cancelled", "fallback_evidence_only", "error"]
+    },
+    "usage": {
+      "type": "object",
+      "required": ["tokens_in", "tokens_out"],
+      "additionalProperties": false,
+      "properties": {
+        "tokens_in": { "type": "integer", "minimum": 0 },
+        "tokens_out": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "latency_ms": { "type": "number", "minimum": 0 },
+    "attempted_providers": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

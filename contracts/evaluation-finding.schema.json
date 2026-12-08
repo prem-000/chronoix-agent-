@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/evaluation-finding.schema.json",
+  "title": "EvaluationFinding",
+  "type": "object",
+  "required": ["finding_id", "severity", "category", "message"],
+  "additionalProperties": false,
+  "properties": {
+    "finding_id": { "type": "string", "minLength": 1 },
+    "severity": { "type": "string", "enum": ["critical", "warning", "info"] },
+    "category": { "type": "string", "minLength": 1 },
+    "case_id": { "type": "string" },
+    "claim": { "type": "string" },
+    "support_status": {
+      "type": "string",
+      "enum": ["Supported", "Partially supported", "Unsupported", "Contradicted", "Unverifiable"]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "message": { "type": "string", "minLength": 1 }
+  }
+}

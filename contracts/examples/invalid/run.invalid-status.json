@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "bad_run_id",
+  "conversation_id": "conv_01JE6A1B2C3D4E5F6G7H8J9K0N",
+  "status": "unknown_status",
+  "user_request": "test",
+  "created_at": "2026-12-03T16:30:00.000Z",
+  "updated_at": "2026-12-03T16:30:00.000Z"
+}

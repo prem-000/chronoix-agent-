@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "p",
+  "model": "m",
+  "base_url": "not-a-url",
+  "enabled": true
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/github-comparison.schema.json",
+  "title": "GitHubComparison",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scoring_version",
+    "weights",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "scoring_version": { "type": "string", "minLength": 1 },
+    "weights": {
+      "type": "object",
+      "required": ["relevance", "implementation", "freshness", "maintenance", "completeness"],
+      "additionalProperties": false,
+      "properties": {
+        "relevance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "implementation": { "type": "number", "minimum": 0, "maximum": 1 },
+        "freshness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "maintenance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "completeness": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repository", "total_score", "breakdown"],
+        "additionalProperties": false,
+        "properties": {
+          "repository": { "type": "string" },
+          "total_score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "breakdown": {
+            "type": "object",
+            "required": ["relevance", "implementation", "freshness", "maintenance", "completeness"],
+            "additionalProperties": false,
+            "properties": {
+              "relevance": { "type": "number", "minimum": 0, "maximum": 100 },
+              "implementation": { "type": "number", "minimum": 0, "maximum": 100 },
+              "freshness": { "type": "number", "minimum": 0, "maximum": 100 },
+              "maintenance": { "type": "number", "minimum": 0, "maximum": 100 },
+              "completeness": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

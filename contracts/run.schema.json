@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/run.schema.json",
+  "title": "OrchestrationRun",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "conversation_id",
+    "status",
+    "user_request",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "run_id": {
+      "$ref": "common.defs.schema.json#/$defs/RunId"
+    },
+    "conversation_id": {
+      "$ref": "common.defs.schema.json#/$defs/ConversationId"
+    },
+    "workspace_id": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/WorkspaceId" },
+        { "type": "null" }
+      ]
+    },
+    "plan_id": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/PlanId" },
+        { "type": "null" }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "running", "completed", "failed", "cancelled"]
+    },
+    "user_request": {
+      "type": "string",
+      "minLength": 1
+    },
+    "error": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "updated_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "completed_at": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/Timestamp" },
+        { "type": "null" }
+      ]
+    }
+  }
+}

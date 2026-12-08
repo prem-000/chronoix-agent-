@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "",
+  "model": "m",
+  "content": "hi",
+  "usage": { "tokens_in": -1, "tokens_out": 0 },
+  "latency_ms": 10,
+  "attempted_providers": []
+}

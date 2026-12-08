@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "status": "FOUND",
+  "projectName": "QUALIX",
+  "workspaceId": "ws_01JE6A1B2C3D4E5F6G7H8J9K0P",
+  "projectRoot": "C:/projects/QUALIX",
+  "detectedLanguage": "TypeScript",
+  "detectedFramework": "Next.js",
+  "projectType": "web_application",
+  "matchMethod": "exact_workspace_name",
+  "matchScore": 100,
+  "evidenceFiles": ["package.json", "tsconfig.json", "README.md"],
+  "candidateProjects": [
+    {
+      "workspaceId": "ws_01JE6A1B2C3D4E5F6G7H8J9K0P",
+      "workspaceName": "QUALIX",
+      "projectName": "QUALIX",
+      "projectRoot": "C:/projects/QUALIX",
+      "matchMethod": "exact_workspace_name",
+      "matchScore": 100,
+      "detectedLanguage": "TypeScript",
+      "detectedFramework": "Next.js",
+      "projectType": "web_application",
+      "evidenceFiles": ["package.json", "tsconfig.json", "README.md"]
+    }
+  ],
+  "warnings": []
+}

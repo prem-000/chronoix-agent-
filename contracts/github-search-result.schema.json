@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/github-search-result.schema.json",
+  "title": "GitHubSearchResult",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "query",
+    "searched_at",
+    "total_count",
+    "incomplete_results",
+    "repositories"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "query": { "type": "string", "minLength": 1 },
+    "searched_at": { "$ref": "common.defs.schema.json#/$defs/Timestamp" },
+    "total_count": { "type": "integer", "minimum": 0 },
+    "incomplete_results": { "type": "boolean" },
+    "repositories": {
+      "type": "array",
+      "items": { "$ref": "github-repository.schema.json" }
+    }
+  }
+}

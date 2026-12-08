@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/github-repository.schema.json",
+  "title": "GitHubRepository",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "full_name",
+    "owner",
+    "name",
+    "html_url",
+    "visibility",
+    "archived",
+    "default_branch",
+    "stars",
+    "forks",
+    "timestamps",
+    "freshness"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "full_name": { "type": "string", "minLength": 3 },
+    "owner": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "html_url": { "$ref": "common.defs.schema.json#/$defs/Url" },
+    "description": {
+      "oneOf": [{ "type": "string" }, { "type": "null" }]
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "private"]
+    },
+    "archived": { "type": "boolean" },
+    "default_branch": { "type": "string", "minLength": 1 },
+    "primary_language": {
+      "oneOf": [{ "type": "string" }, { "type": "null" }]
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "license": {
+      "oneOf": [{ "type": "string" }, { "type": "null" }]
+    },
+    "stars": { "type": "integer", "minimum": 0 },
+    "forks": { "type": "integer", "minimum": 0 },
+    "open_issues": { "type": "integer", "minimum": 0 },
+    "topics": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "timestamps": {
+      "type": "object",
+      "required": [
+        "searchedAt",
+        "repositoryCreatedAt",
+        "repositoryUpdatedAt",
+        "repositoryPushedAt",
+        "lastCommitAt",
+        "retrievedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "searchedAt": { "$ref": "common.defs.schema.json#/$defs/Timestamp" },
+        "repositoryCreatedAt": { "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp" },
+        "repositoryUpdatedAt": { "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp" },
+        "repositoryPushedAt": { "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp" },
+        "lastCommitAt": { "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp" },
+        "retrievedAt": { "$ref": "common.defs.schema.json#/$defs/Timestamp" }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "required": ["classification", "days_since_push", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["Recently active", "Active", "Stale", "Archived", "Unknown"]
+        },
+        "days_since_push": {
+          "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }]
+        },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

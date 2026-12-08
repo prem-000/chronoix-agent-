@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/memory-record.schema.json",
+  "title": "Memory record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "memory_id",
+    "class",
+    "topic",
+    "finding",
+    "evidence_refs",
+    "provenance",
+    "confidence",
+    "created_at",
+    "last_verified",
+    "reuse_condition"
+  ],
+  "additionalProperties": false,
+  "description": "validated requires evidence; failed experiences are never promoted to validated; revalidate_after or expires_at required.",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "memory_id": {
+      "$ref": "common.defs.schema.json#/$defs/MemoryId"
+    },
+    "class": {
+      "enum": [
+        "validated",
+        "failed",
+        "unresolved",
+        "decision"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "global",
+        "project"
+      ],
+      "default": "global"
+    },
+    "workspace_id": {
+      "$ref": "common.defs.schema.json#/$defs/WorkspaceId"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "finding": {
+      "type": "string"
+    },
+    "failure_reason": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created_by_task",
+        "sources"
+      ],
+      "properties": {
+        "created_by_task": {
+          "$ref": "common.defs.schema.json#/$defs/TaskId"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "common.defs.schema.json#/$defs/Url"
+          }
+        },
+        "experiment_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.defs.schema.json#/$defs/ExperimentId"
+          }
+        },
+        "user_confirmed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "applies_to": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "version_range": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "versions_observed": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "basis",
+        "evidence_count"
+      ],
+      "additionalProperties": false,
+      "description": "Evidence basis, not an LLM score.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "experiment_passed",
+            "multiple_primary_sources",
+            "single_source",
+            "user_confirmed",
+            "experiment_failed",
+            "insufficient"
+          ]
+        },
+        "evidence_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "created_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "last_verified": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "revalidate_after": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "expires_at": {
+      "oneOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reuse_condition": {
+      "type": "string"
+    },
+    "embedding_model_id": {
+      "type": "string"
+    },
+    "secret_scan": {
+      "type": "object",
+      "required": [
+        "passed",
+        "scanned_at"
+      ],
+      "properties": {
+        "passed": {
+          "const": true
+        },
+        "scanned_at": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "conflicts_with": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/MemoryId"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "revalidate_after"
+          ]
+        },
+        {
+          "required": [
+            "expires_at"
+          ],
+          "properties": {
+            "expires_at": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "class": {
+            "const": "validated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_refs": {
+            "minItems": 1
+          },
+          "confidence": {
+            "properties": {
+              "basis": {
+                "not": {
+                  "enum": [
+                    "experiment_failed",
+                    "insufficient"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "class": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "failure_reason"
+        ]
+      }
+    }
+  ]
+}

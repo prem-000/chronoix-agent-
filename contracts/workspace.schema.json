@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/workspace.schema.json",
+  "title": "WorkspaceRecord",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "root_path",
+    "canonical_root",
+    "status",
+    "tree_hash",
+    "authorized_at",
+    "revoked_at",
+    "metadata"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.defs.schema.json#/$defs/WorkspaceId"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["authorized", "revoked"]
+    },
+    "tree_hash": {
+      "$ref": "common.defs.schema.json#/$defs/Sha256"
+    },
+    "authorized_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "revoked_at": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/Timestamp" },
+        { "type": "null" }
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

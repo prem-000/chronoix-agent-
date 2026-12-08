@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "message_id": "msg_01JE6A1B2C3D4E5F6G7H8J9K0M",
+  "conversation_id": "conv_01JE6A1B2C3D4E5F6G7H8J9K0N",
+  "plan_id": "plan_01JE6A1B2C3D4E5F6G7H8J9K0R",
+  "message": {
+    "role": "assistant",
+    "content": "The project uses Node.js with TypeScript and Hono."
+  },
+  "evidence_refs": [
+    {
+      "evidence_id": "ev_01JE6A1B2C3D4E5F6G7H8J9K0P",
+      "locator": "package.json:1-20",
+      "note": "Dependencies list hono and typescript"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-12-03T16:30:01.000Z"
+  }
+}

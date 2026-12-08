@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/plan.schema.json",
+  "title": "Plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plan_id",
+    "conversation_id",
+    "task_id",
+    "goal",
+    "status",
+    "steps",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "plan_id": {
+      "$ref": "common.defs.schema.json#/$defs/PlanId"
+    },
+    "conversation_id": {
+      "$ref": "common.defs.schema.json#/$defs/ConversationId"
+    },
+    "task_id": {
+      "$ref": "common.defs.schema.json#/$defs/TaskId"
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent": {
+      "$ref": "common.defs.schema.json#/$defs/OrchestrationIntent"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "completed", "failed", "cancelled"]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "plan-step.schema.json"
+      }
+    },
+    "created_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "updated_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    }
+  }
+}

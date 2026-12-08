@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/github-compatibility.schema.json",
+  "title": "GitHubCompatibility",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "repository",
+    "overall_status",
+    "dimensions",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "repository": { "type": "string", "minLength": 3 },
+    "overall_status": {
+      "type": "string",
+      "enum": ["Compatible", "Partially compatible", "Incompatible", "Insufficient evidence"]
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "language",
+        "framework",
+        "runtime",
+        "dependency",
+        "architecture",
+        "integration_complexity",
+        "version_constraints"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": "string", "enum": ["Compatible", "Partially compatible", "Incompatible", "Insufficient evidence"] },
+        "framework": { "type": "string", "enum": ["Compatible", "Partially compatible", "Incompatible", "Insufficient evidence"] },
+        "runtime": { "type": "string", "enum": ["Compatible", "Partially compatible", "Incompatible", "Insufficient evidence"] },
+        "dependency": { "type": "string", "enum": ["Compatible", "Partially compatible", "Incompatible", "Insufficient evidence"] },
+        "architecture": { "type": "string", "enum": ["Compatible", "Partially compatible", "Incompatible", "Insufficient evidence"] },
+        "integration_complexity": { "type": "string", "enum": ["Low", "Medium", "High", "Unknown"] },
+        "version_constraints": { "type": "string", "enum": ["Compatible", "Partially compatible", "Incompatible", "Insufficient evidence"] }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

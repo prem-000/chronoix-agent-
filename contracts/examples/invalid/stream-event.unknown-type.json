@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "event_id": "ev_01JE6A1B2C3D4E5F6G7H8J9K0M",
+  "event_type": "unknown.event",
+  "timestamp": "2026-12-03T16:30:00.000Z",
+  "conversation_id": "conv_01JE6A1B2C3D4E5F6G7H8J9K0N",
+  "payload": {}
+}

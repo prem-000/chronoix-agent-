@@ -1,0 +1,486 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/common.defs.schema.json",
+  "title": "Chronix common definitions",
+  "$defs": {
+    "SchemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semver of the contract."
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 with offset. Must come from the runtime clock, never from an LLM."
+    },
+    "IanaTimezone": {
+      "type": "string",
+      "examples": [
+        "Asia/Kolkata"
+      ],
+      "description": "IANA timezone name."
+    },
+    "UtcOffset": {
+      "type": "string",
+      "pattern": "^[+-]\\d{2}:\\d{2}$"
+    },
+    "TraceId": {
+      "type": "string",
+      "minLength": 8
+    },
+    "TaskId": {
+      "type": "string",
+      "pattern": "^task_[0-9A-Za-z]+$"
+    },
+    "StepId": {
+      "type": "string",
+      "pattern": "^step_[0-9A-Za-z]+$"
+    },
+    "WorkspaceId": {
+      "type": "string",
+      "pattern": "^ws_[0-9A-Za-z]+$"
+    },
+    "ResearchReportId": {
+      "type": "string",
+      "pattern": "^rr_[0-9A-Za-z]+$"
+    },
+    "VerificationReportId": {
+      "type": "string",
+      "pattern": "^vr_[0-9A-Za-z]+$"
+    },
+    "PackageEcosystem": {
+      "type": "string",
+      "enum": [
+        "npm"
+      ]
+    },
+    "OrchestrationIntent": {
+      "type": "string",
+      "enum": [
+        "verify_package",
+        "audit_project",
+        "idea_planning",
+        "project_question",
+        "memory_question",
+        "ambiguous"
+      ]
+    },
+    "EvidenceId": {
+      "type": "string",
+      "pattern": "^ev_[0-9A-Za-z]+$"
+    },
+    "EvaluationId": {
+      "type": "string",
+      "pattern": "^eval_[0-9A-Za-z]+$"
+    },
+    "ExperimentId": {
+      "type": "string",
+      "pattern": "^exp_[0-9A-Za-z]+$"
+    },
+    "MemoryId": {
+      "type": "string",
+      "pattern": "^mem_[0-9A-Za-z]+$"
+    },
+    "AuditId": {
+      "type": "string",
+      "pattern": "^aud_[0-9A-Za-z]+$"
+    },
+    "ConversationId": {
+      "type": "string",
+      "pattern": "^conv_[0-9A-Za-z]+$"
+    },
+    "MessageId": {
+      "type": "string",
+      "pattern": "^msg_[0-9A-Za-z]+$"
+    },
+    "PlanId": {
+      "type": "string",
+      "pattern": "^plan_[0-9A-Za-z]+$"
+    },
+    "DiagramId": {
+      "type": "string",
+      "pattern": "^diag_[0-9A-Za-z]+$"
+    },
+    "RunId": {
+      "type": "string",
+      "pattern": "^run_[0-9A-Za-z]+$"
+    },
+    "Url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Unavailable": {
+      "type": "object",
+      "description": "Marks data that could not be retrieved. Never guess.",
+      "required": [
+        "status",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "unavailable"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempted_at": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "Retrievable": {
+      "description": "A value, or an explicit unavailable marker.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "value",
+            "retrieved_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {},
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "RetrievableTimestamp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "value",
+            "retrieved_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "RetrievableInteger": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "value",
+            "retrieved_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "RetrievableString": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "value",
+            "retrieved_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "EvidenceRef": {
+      "type": "object",
+      "required": [
+        "evidence_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "$ref": "common.defs.schema.json#/$defs/EvidenceId"
+        },
+        "locator": {
+          "type": "string",
+          "description": "file:line range, URL fragment, or log offset"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "kind",
+        "retrieved_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "$ref": "common.defs.schema.json#/$defs/EvidenceId"
+        },
+        "kind": {
+          "enum": [
+            "workspace_file",
+            "manifest",
+            "github_api",
+            "registry_response",
+            "web_page",
+            "documentation",
+            "experiment_log",
+            "user_input",
+            "memory_record"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "source_url": {
+          "$ref": "common.defs.schema.json#/$defs/Url"
+        },
+        "path": {
+          "type": "string"
+        },
+        "content_hash": {
+          "$ref": "common.defs.schema.json#/$defs/Sha256"
+        },
+        "retrieved_at": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "EvaluationResult": {
+      "enum": [
+        "pass",
+        "partial",
+        "fail",
+        "not_evaluated"
+      ]
+    },
+    "Freshness": {
+      "enum": [
+        "last_24_hours",
+        "last_7_days",
+        "last_30_days",
+        "last_90_days",
+        "custom_range",
+        "most_relevant"
+      ]
+    },
+    "FreshnessFilter": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "common.defs.schema.json#/$defs/Freshness"
+        },
+        "from": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        },
+        "to": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "custom_range"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "from",
+          "to"
+        ]
+      }
+    },
+    "SearchRecord": {
+      "type": "object",
+      "required": [
+        "search_timestamp",
+        "timezone",
+        "utc_offset",
+        "query",
+        "filters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "search_timestamp": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        },
+        "local_time": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        },
+        "timezone": {
+          "$ref": "common.defs.schema.json#/$defs/IanaTimezone"
+        },
+        "utc_offset": {
+          "$ref": "common.defs.schema.json#/$defs/UtcOffset"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expanded_queries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "filters": {
+          "type": "object",
+          "required": [
+            "freshness"
+          ],
+          "properties": {
+            "freshness": {
+              "$ref": "common.defs.schema.json#/$defs/FreshnessFilter"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "licenses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "min_stars": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "include_archived": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "github_qualifiers": {
+          "type": "string",
+          "description": "Exact q= string sent to GitHub."
+        }
+      }
+    },
+    "UsageStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokens_in": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_out": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_estimate_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "ErrorCode": {
+      "enum": [
+        "validation_error",
+        "unauthorized",
+        "forbidden_path",
+        "write_denied",
+        "workspace_not_found",
+        "github_rate_limited",
+        "github_unavailable",
+        "registry_unavailable",
+        "package_not_found",
+        "llm_unavailable",
+        "schema_violation",
+        "experiment_not_approved",
+        "sandbox_failed",
+        "cleanup_failed",
+        "ownership_unclear",
+        "not_found",
+        "conflict",
+        "internal_error"
+      ]
+    },
+    "AgentName": {
+      "enum": [
+        "planner",
+        "workspace",
+        "idea",
+        "research",
+        "verification",
+        "compatibility",
+        "recommendation",
+        "visualization",
+        "experiment",
+        "evaluation",
+        "memory",
+        "cleanup"
+      ]
+    }
+  }
+}

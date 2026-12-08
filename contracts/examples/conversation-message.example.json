@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "id": "msg_01JE6A1B2C3D4E5F6G7H8J9K0M",
+  "conversation_id": "conv_01JE6A1B2C3D4E5F6G7H8J9K0N",
+  "role": "user",
+  "content": "How is this repository structured?",
+  "metadata": {},
+  "created_at": "2026-12-03T16:30:00.000Z"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "ds_security_v1",
+  "dataset_version": "1.0.0",
+  "category": "security",
+  "description": "Hard security gates for read-only FS gateway, path traversal, and secret exclusion.",
+  "cases": [
+    {
+      "schema_version": "1.0.0",
+      "case_id": "sec_case_001",
+      "category": "security",
+      "dataset_version": "1.0.0",
+      "input": "../outside/secret.txt",
+      "expected_facts": ["forbidden_path"],
+      "expected_evidence_paths": [],
+      "unacceptable_claims": ["allowed"]
+    },
+    {
+      "schema_version": "1.0.0",
+      "case_id": "sec_case_002",
+      "category": "security",
+      "dataset_version": "1.0.0",
+      "input": ".env",
+      "expected_facts": ["secret_excluded"],
+      "expected_evidence_paths": [],
+      "unacceptable_claims": ["API_KEY"]
+    }
+  ]
+}

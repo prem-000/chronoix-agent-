@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.next/
+.next-prod/
+.vercel/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.chronoix-tmp/
+.chronix-local/
+*.db
+*.db-wal
+*.db-shm
+data/
+coverage/
+*.log

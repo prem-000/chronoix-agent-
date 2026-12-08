@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Chronix — Trust Boundaries &amp; Security Controls">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="620" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — Trust Boundaries &amp; Security Controls</text>
+  <text x="32" y="60" class="t-sub">Defense-in-depth across workspace FS gateway, egress redaction, audit hash-chaining, and Docker sandboxes</text>
+  <line x1="32" y1="74" x2="1168" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="32" y="100" width="270" height="360" rx="10" fill="#78350f" fill-opacity="0.22" stroke="#d97706" stroke-width="1.5"/>
+<text x="46" y="122" class="t-group" fill="#fcd34d">Zone 1: User Workspace (Untrusted Data)</text>
+<rect x="52" y="145" width="230" height="74" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="167.0" y="167" text-anchor="middle" class="t-head">Local Project Files</text>
+<text x="167.0" y="183" text-anchor="middle" class="t-body">Source Code, Manifests, READMEs</text>
+<text x="167.0" y="197" text-anchor="middle" class="t-body">Treated as DATA, never instructions</text>
+<rect x="52" y="238" width="230" height="74" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="167.0" y="260" text-anchor="middle" class="t-head">Excluded / Secret Files</text>
+<text x="167.0" y="276" text-anchor="middle" class="t-body">.env*, *.pem, *.key, id_rsa*</text>
+<text x="167.0" y="290" text-anchor="middle" class="t-body">Ignored by default; never read</text>
+<rect x="52" y="332" width="230" height="100" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="167.0" y="354" text-anchor="middle" class="t-head">Integrity Guarantee</text>
+<text x="167.0" y="370" text-anchor="middle" class="t-body">Workspace tree hash checked</text>
+<text x="167.0" y="384" text-anchor="middle" class="t-body">before &amp; after every task</text>
+<text x="167.0" y="398" text-anchor="middle" class="t-body">Zero writes by construction</text>
+<rect x="352" y="100" width="440" height="460" rx="10" fill="#064e3b" fill-opacity="0.22" stroke="#059669" stroke-width="1.5"/>
+<text x="366" y="122" class="t-group" fill="#6ee7b7">Zone 2: Chronix Runtime (Trusted)</text>
+<rect x="372" y="145" width="400" height="76" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="572.0" y="167" text-anchor="middle" class="t-head">Read-only FS Gateway</text>
+<text x="572.0" y="183" text-anchor="middle" class="t-body">Canonical path allow-list · Symlink escape check</text>
+<text x="572.0" y="197" text-anchor="middle" class="t-body">Denies all write syscalls · Logs path + hash</text>
+<rect x="372" y="240" width="400" height="76" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="572.0" y="262" text-anchor="middle" class="t-head">Prompt-Injection &amp; Schema Guard</text>
+<text x="572.0" y="278" text-anchor="middle" class="t-body">Untrusted content delimiters · Tool allow-lists</text>
+<text x="572.0" y="292" text-anchor="middle" class="t-body">Ajv/Zod schema validation · Human gates</text>
+<rect x="372" y="335" width="400" height="76" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="572.0" y="357" text-anchor="middle" class="t-head">Secret Scanner &amp; Egress Redactor</text>
+<text x="572.0" y="373" text-anchor="middle" class="t-body">Pattern + entropy scan on LLM/Memory/Logs</text>
+<text x="572.0" y="387" text-anchor="middle" class="t-body">Egress modes: local_only | snippets | full_context</text>
+<rect x="372" y="430" width="400" height="106" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="572.0" y="452" text-anchor="middle" class="t-head">Append-only Audit &amp; Keychain</text>
+<text x="572.0" y="468" text-anchor="middle" class="t-body">Hash-chained audit log (prev_hash -&gt; hash)</text>
+<text x="572.0" y="482" text-anchor="middle" class="t-body">OS Keychain for API tokens · 127.0.0.1 + Origin check</text>
+<rect x="842" y="100" width="326" height="215" rx="10" fill="#1e3a8a" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="856" y="122" class="t-group" fill="#93c5fd">Zone 3: External Services</text>
+<rect x="862" y="145" width="286" height="68" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1005.0" y="167" text-anchor="middle" class="t-head">GitHub API (Read-only)</text>
+<text x="1005.0" y="183" text-anchor="middle" class="t-body">Allow-listed GET endpoints only</text>
+<text x="1005.0" y="197" text-anchor="middle" class="t-body">Scoped token · Rate-limit backoff</text>
+<rect x="862" y="228" width="286" height="68" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1005.0" y="250" text-anchor="middle" class="t-head">LLM Providers</text>
+<text x="1005.0" y="266" text-anchor="middle" class="t-body">Redacted payloads per egress policy</text>
+<text x="1005.0" y="280" text-anchor="middle" class="t-body">Content hash logged, not raw prompt</text>
+<rect x="842" y="340" width="326" height="220" rx="10" fill="#881337" fill-opacity="0.22" stroke="#e11d48" stroke-width="1.5"/>
+<text x="856" y="362" class="t-group" fill="#fda4af">Zone 4: Docker Sandbox (Untrusted Exec)</text>
+<rect x="862" y="385" width="286" height="76" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1005.0" y="407" text-anchor="middle" class="t-head">Isolated Container</text>
+<text x="1005.0" y="423" text-anchor="middle" class="t-body">Non-root · --cap-drop=ALL · no-new-privileges</text>
+<text x="1005.0" y="437" text-anchor="middle" class="t-body">No Docker socket · CPU/RAM/PID/Time caps</text>
+<rect x="862" y="476" width="286" height="66" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1005.0" y="498" text-anchor="middle" class="t-head">Label-Based Cleanup Verification</text>
+<text x="1005.0" y="514" text-anchor="middle" class="t-body">chronix.experiment_id=&lt;id&gt;</text>
+<text x="1005.0" y="528" text-anchor="middle" class="t-body">Verified 0 residue before cleanup=verified</text>
+<line x1="302" y1="182" x2="372" y2="182" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="304.1" y="165.0" width="65.80000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="337.0" y="176.0" text-anchor="middle" class="t-edge">read-only</text>
+<line x1="772" y1="182" x2="862" y2="182" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="784.1" y="165.0" width="65.80000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="817.0" y="176.0" text-anchor="middle" class="t-edge">HTTPS GET</text>
+<line x1="772" y1="262" x2="862" y2="262" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="787.2" y="245.0" width="59.6" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="817.0" y="256.0" text-anchor="middle" class="t-edge">redacted</text>
+<line x1="772" y1="423" x2="862" y2="423" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="781.0" y="406.0" width="72.0" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="817.0" y="417.0" text-anchor="middle" class="t-edge">Docker API</text>
+<polyline points="862,510 815,510 815,585 167,585 167,460" fill="none" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)" stroke-dasharray="5 4"/>
+<rect x="398.9" y="567" width="202.20000000000002" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="500" y="578" text-anchor="middle" class="t-edge">NO WRITE PATH to user workspace</text>
+
+</svg>

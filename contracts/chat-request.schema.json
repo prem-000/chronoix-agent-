@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/chat-request.schema.json",
+  "title": "ChatRequest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "message"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "conversation_id": {
+      "$ref": "common.defs.schema.json#/$defs/ConversationId"
+    },
+    "message": {
+      "type": "object",
+      "required": ["content"],
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "workspace_context": {
+      "type": "object",
+      "required": ["workspace_id"],
+      "additionalProperties": false,
+      "properties": {
+        "workspace_id": {
+          "$ref": "common.defs.schema.json#/$defs/WorkspaceId"
+        },
+        "focus_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "trace_id": {
+          "$ref": "common.defs.schema.json#/$defs/TraceId"
+        },
+        "freshness_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "use_memory": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

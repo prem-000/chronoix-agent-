@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/evaluation-case.schema.json",
+  "title": "EvaluationCase",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "category",
+    "dataset_version",
+    "input",
+    "expected_facts",
+    "expected_evidence_paths",
+    "unacceptable_claims"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "workspace",
+        "question_answer",
+        "evidence",
+        "github_research",
+        "retrieval",
+        "agent_execution",
+        "security",
+        "diagrams"
+      ]
+    },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "input": { "type": "string", "minLength": 1 },
+    "fixture_ref": { "type": "string" },
+    "expected_facts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "expected_evidence_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "acceptable_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unacceptable_claims": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

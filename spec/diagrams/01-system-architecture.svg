@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="Chronix — System Architecture">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="680" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — System Architecture</text>
+  <text x="32" y="60" class="t-sub">Local-first engineering intelligence platform with read-only FS gateway and sandboxed execution</text>
+  <line x1="32" y1="74" x2="1168" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="32" y="92" width="1136" height="86" rx="10" fill="#1e3a8a" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="46" y="114" class="t-group" fill="#93c5fd">Web Client (Next.js Dashboard)</text>
+<rect x="52" y="122" width="1096" height="42" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="600.0" y="147.0" text-anchor="middle" class="t-head">Intelligence Chat  ·  Workspace Explorer  ·  Idea Intelligence  ·  Research Explorer  ·  Agent Center  ·  Evaluation  ·  Memory  ·  Security &amp; Audit  ·  Settings</text>
+<rect x="32" y="210" width="360" height="440" rx="10" fill="#064e3b" fill-opacity="0.22" stroke="#059669" stroke-width="1.5"/>
+<text x="46" y="232" class="t-group" fill="#6ee7b7">Local Runtime (Node.js + TypeScript)</text>
+<rect x="52" y="246" width="320" height="56" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="212.0" y="268" text-anchor="middle" class="t-head">API Gateway (Hono)</text>
+<text x="212.0" y="284" text-anchor="middle" class="t-body">REST + SSE (127.0.0.1)</text>
+<text x="212.0" y="298" text-anchor="middle" class="t-body">Session Token + Schema Validation</text>
+<rect x="52" y="322" width="320" height="56" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="212.0" y="344" text-anchor="middle" class="t-head">Read-only FS Gateway</text>
+<text x="212.0" y="360" text-anchor="middle" class="t-body">Allow-listed Roots · Symlink Check</text>
+<text x="212.0" y="374" text-anchor="middle" class="t-body">Denies All Writes · Secret Ignore</text>
+<rect x="52" y="398" width="320" height="56" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="212.0" y="420" text-anchor="middle" class="t-head">Workspace Indexer</text>
+<text x="212.0" y="436" text-anchor="middle" class="t-body">Stack Detection · Manifests</text>
+<text x="212.0" y="450" text-anchor="middle" class="t-body">Chunking + Dependency Graph</text>
+<path d="M 52 482 A 75.0 8 0 0 1 202 482 L 202 530 A 75.0 8 0 0 1 52 530 Z" fill="#164e63" fill-opacity="0.9" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<ellipse cx="127.0" cy="482" rx="75.0" ry="8" fill="#164e63" stroke="#0891b2" stroke-width="1.5"/>
+<text x="127.0" y="506.0" text-anchor="middle" class="t-head">SQLite</text>
+<text x="127.0" y="522.0" text-anchor="middle" class="t-body">Metadata &amp; Index</text>
+<rect x="222" y="474" width="150" height="64" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="297.0" y="496" text-anchor="middle" class="t-head">Sandbox Manager</text>
+<text x="297.0" y="512" text-anchor="middle" class="t-body">Docker Engine API</text>
+<text x="297.0" y="526" text-anchor="middle" class="t-body">Labeled Ephemeral</text>
+<rect x="52" y="558" width="320" height="72" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="212.0" y="580" text-anchor="middle" class="t-head">Audit Logger (Append-only)</text>
+<text x="212.0" y="596" text-anchor="middle" class="t-body">Hash-chained Events (prev_hash -&gt; hash)</text>
+<text x="212.0" y="610" text-anchor="middle" class="t-body">FS, API, GitHub, LLM, Sandbox</text>
+<rect x="422" y="210" width="480" height="440" rx="10" fill="#312e81" fill-opacity="0.22" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="436" y="232" class="t-group" fill="#c7d2fe">Intelligence Platform</text>
+<rect x="442" y="246" width="440" height="56" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="662.0" y="270" text-anchor="middle" class="t-head">LangGraph.js Orchestrator</text>
+<text x="662.0" y="286" text-anchor="middle" class="t-body">Stateful Checkpointed Graph · Bounded Retries · Human Gates</text>
+<rect x="442" y="322" width="440" height="56" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="662.0" y="346" text-anchor="middle" class="t-head">Mastra Specialist Agents</text>
+<text x="662.0" y="362" text-anchor="middle" class="t-body">Planner · Workspace · Research · Compat · Eval · Memory · Viz</text>
+<rect x="442" y="398" width="210" height="64" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="547.0" y="420" text-anchor="middle" class="t-head">LLM Router</text>
+<text x="547.0" y="436" text-anchor="middle" class="t-body">Provider Abstraction</text>
+<text x="547.0" y="450" text-anchor="middle" class="t-body">Fallback &amp; Egress Policy</text>
+<rect x="672" y="398" width="210" height="64" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="777.0" y="420" text-anchor="middle" class="t-head">Research Engine</text>
+<text x="777.0" y="436" text-anchor="middle" class="t-body">Time-aware Discovery</text>
+<text x="777.0" y="450" text-anchor="middle" class="t-body">Enrichment &amp; Ranking</text>
+<rect x="442" y="482" width="210" height="64" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="547.0" y="504" text-anchor="middle" class="t-head">Hybrid Retrieval</text>
+<text x="547.0" y="520" text-anchor="middle" class="t-body">BM25 + pgvector</text>
+<text x="547.0" y="534" text-anchor="middle" class="t-body">RRF -&gt; MMR -&gt; Rerank</text>
+<rect x="672" y="482" width="210" height="64" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="777.0" y="504" text-anchor="middle" class="t-head">Evaluation Engine</text>
+<text x="777.0" y="520" text-anchor="middle" class="t-body">7-Dimension Rubric</text>
+<text x="777.0" y="534" text-anchor="middle" class="t-body">Deterministic + Judge</text>
+<rect x="442" y="566" width="440" height="64" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="662.0" y="590" text-anchor="middle" class="t-head">Diagram Generator</text>
+<text x="662.0" y="606" text-anchor="middle" class="t-body">Mermaid Source + Graph JSON · 100% Evidence Traceable</text>
+<rect x="932" y="210" width="236" height="200" rx="10" fill="#164e63" fill-opacity="0.22" stroke="#0891b2" stroke-width="1.5"/>
+<text x="946" y="232" class="t-group" fill="#67e8f9">Knowledge Layer</text>
+<path d="M 952 256 A 98.0 8 0 0 1 1148 256 L 1148 308 A 98.0 8 0 0 1 952 308 Z" fill="#164e63" fill-opacity="0.9" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<ellipse cx="1050.0" cy="256" rx="98.0" ry="8" fill="#164e63" stroke="#0891b2" stroke-width="1.5"/>
+<text x="1050.0" y="282.0" text-anchor="middle" class="t-head">PostgreSQL + pgvector</text>
+<text x="1050.0" y="298.0" text-anchor="middle" class="t-body">Findings, Reports, Vectors</text>
+<path d="M 952 338 A 98.0 8 0 0 1 1148 338 L 1148 386 A 98.0 8 0 0 1 952 386 Z" fill="#164e63" fill-opacity="0.9" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<ellipse cx="1050.0" cy="338" rx="98.0" ry="8" fill="#164e63" stroke="#0891b2" stroke-width="1.5"/>
+<text x="1050.0" y="362.0" text-anchor="middle" class="t-head">Redis (Task Memory)</text>
+<text x="1050.0" y="378.0" text-anchor="middle" class="t-body">Checkpoints &amp; TTL Cache</text>
+<rect x="932" y="434" width="236" height="216" rx="10" fill="#78350f" fill-opacity="0.22" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="946" y="456" class="t-group" fill="#fcd34d">External Services</text>
+<rect x="952" y="474" width="196" height="68" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1050.0" y="496" text-anchor="middle" class="t-head">GitHub API (Read-only)</text>
+<text x="1050.0" y="512" text-anchor="middle" class="t-body">Allow-listed GET Endpoints</text>
+<text x="1050.0" y="526" text-anchor="middle" class="t-body">Rate-limit &amp; ETag Aware</text>
+<rect x="952" y="562" width="196" height="68" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1050.0" y="584" text-anchor="middle" class="t-head">LLM Providers</text>
+<text x="1050.0" y="600" text-anchor="middle" class="t-body">OpenCode · Big Pickle</text>
+<text x="1050.0" y="614" text-anchor="middle" class="t-body">OpenAI-compat · Local</text>
+<line x1="212" y1="164" x2="212" y2="246" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="176.0" y="188.0" width="72.0" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="212.0" y="199.0" text-anchor="middle" class="t-edge">REST + SSE</text>
+<line x1="372" y1="274" x2="442" y2="274" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="371.0" y="257.0" width="72.0" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="407.0" y="268.0" text-anchor="middle" class="t-edge">start task</text>
+<line x1="662" y1="302" x2="662" y2="322" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="442" y1="350" x2="372" y2="350" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="374.1" y="333.0" width="65.80000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="407.0" y="344.0" text-anchor="middle" class="t-edge">read-only</text>
+<line x1="212" y1="378" x2="212" y2="398" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="127" y1="454" x2="127" y2="474" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="547" y1="378" x2="547" y2="398" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="777" y1="378" x2="777" y2="398" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="672" y1="430" x2="652" y2="514" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="882" y1="274" x2="952" y2="362" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="877.9" y="301.0" width="78.2" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="917.0" y="312.0" text-anchor="middle" class="t-edge">checkpoints</text>
+<line x1="652" y1="514" x2="952" y2="282" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="744.3" y="381.0" width="115.4" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="802.0" y="392.0" text-anchor="middle" class="t-edge">vectors &amp; records</text>
+<line x1="882" y1="430" x2="952" y2="508" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<rect x="884.1" y="452.0" width="65.80000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="917.0" y="463.0" text-anchor="middle" class="t-edge">HTTPS GET</text>
+<line x1="547" y1="462" x2="952" y2="596" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<rect x="704.2" y="512.0" width="90.60000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="749.5" y="523.0" text-anchor="middle" class="t-edge">egress policy</text>
+<polyline points="672,514 408,514 372,506" fill="none" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="381.3" y="491" width="53.4" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="408" y="502" text-anchor="middle" class="t-edge">sandbox</text>
+
+</svg>

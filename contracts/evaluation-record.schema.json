@@ -1,0 +1,568 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/evaluation-record.schema.json",
+  "title": "Evaluation record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "subject",
+    "rubric_version",
+    "dimensions",
+    "evaluated_at"
+  ],
+  "additionalProperties": false,
+  "description": "Seven independent dimensions. No single confidence percentage. not_evaluated is explicit; pass/partial/fail require evidence.",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "evaluation_id": {
+      "$ref": "common.defs.schema.json#/$defs/EvaluationId"
+    },
+    "task_id": {
+      "$ref": "common.defs.schema.json#/$defs/TaskId"
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "type",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "recommendation",
+            "repository",
+            "approach",
+            "experiment",
+            "package",
+            "verification_report"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "common.defs.schema.json#/$defs/Url"
+        }
+      }
+    },
+    "rubric_version": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "relevance",
+        "evidence",
+        "freshness",
+        "compatibility",
+        "security",
+        "completeness",
+        "execution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "relevance": {
+          "type": "object",
+          "required": [
+            "result",
+            "method",
+            "evaluated_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "method": {
+              "enum": [
+                "rule_based",
+                "retrieval_score",
+                "llm_judge_with_rubric",
+                "experiment",
+                "hybrid",
+                "none"
+              ]
+            },
+            "thresholds_used": {
+              "type": "object"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+              }
+            },
+            "evaluated_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pass",
+                      "partial",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence_refs",
+                  "rationale"
+                ],
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "result",
+            "method",
+            "evaluated_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "method": {
+              "enum": [
+                "rule_based",
+                "retrieval_score",
+                "llm_judge_with_rubric",
+                "experiment",
+                "hybrid",
+                "none"
+              ]
+            },
+            "thresholds_used": {
+              "type": "object"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+              }
+            },
+            "evaluated_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pass",
+                      "partial",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence_refs",
+                  "rationale"
+                ],
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "freshness": {
+          "type": "object",
+          "required": [
+            "result",
+            "method",
+            "evaluated_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "method": {
+              "enum": [
+                "rule_based",
+                "retrieval_score",
+                "llm_judge_with_rubric",
+                "experiment",
+                "hybrid",
+                "none"
+              ]
+            },
+            "thresholds_used": {
+              "type": "object"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+              }
+            },
+            "evaluated_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pass",
+                      "partial",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence_refs",
+                  "rationale"
+                ],
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "compatibility": {
+          "type": "object",
+          "required": [
+            "result",
+            "method",
+            "evaluated_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "method": {
+              "enum": [
+                "rule_based",
+                "retrieval_score",
+                "llm_judge_with_rubric",
+                "experiment",
+                "hybrid",
+                "none"
+              ]
+            },
+            "thresholds_used": {
+              "type": "object"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+              }
+            },
+            "evaluated_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pass",
+                      "partial",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence_refs",
+                  "rationale"
+                ],
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "security": {
+          "type": "object",
+          "required": [
+            "result",
+            "method",
+            "evaluated_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "method": {
+              "enum": [
+                "rule_based",
+                "retrieval_score",
+                "llm_judge_with_rubric",
+                "experiment",
+                "hybrid",
+                "none"
+              ]
+            },
+            "thresholds_used": {
+              "type": "object"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+              }
+            },
+            "evaluated_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pass",
+                      "partial",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence_refs",
+                  "rationale"
+                ],
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "completeness": {
+          "type": "object",
+          "required": [
+            "result",
+            "method",
+            "evaluated_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "method": {
+              "enum": [
+                "rule_based",
+                "retrieval_score",
+                "llm_judge_with_rubric",
+                "experiment",
+                "hybrid",
+                "none"
+              ]
+            },
+            "thresholds_used": {
+              "type": "object"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+              }
+            },
+            "evaluated_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pass",
+                      "partial",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence_refs",
+                  "rationale"
+                ],
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "execution": {
+          "type": "object",
+          "required": [
+            "result",
+            "method",
+            "evaluated_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "result": {
+              "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "method": {
+              "enum": [
+                "rule_based",
+                "retrieval_score",
+                "llm_judge_with_rubric",
+                "experiment",
+                "hybrid",
+                "none"
+              ]
+            },
+            "thresholds_used": {
+              "type": "object"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+              }
+            },
+            "evaluated_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "experiment_id": {
+              "$ref": "common.defs.schema.json#/$defs/ExperimentId"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "enum": [
+                      "pass",
+                      "partial",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "evidence_refs",
+                  "rationale"
+                ],
+                "properties": {
+                  "evidence_refs": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "result": {
+                    "const": "pass"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "experiment_id"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Counts only; never a percentage.",
+      "properties": {
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_evaluated": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "evaluated_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    }
+  }
+}

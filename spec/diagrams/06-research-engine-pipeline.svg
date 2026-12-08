@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 645" width="1200" height="645" role="img" aria-label="Chronix — Research Engine Pipeline">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="645" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — Research Engine Pipeline</text>
+  <text x="32" y="60" class="t-sub">Time-aware GitHub discovery, hybrid BM25 + vector retrieval, RRF/MMR/cross-encoder ranking, and compatibility</text>
+  <line x1="32" y1="74" x2="1168" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="32" y="95" width="1136" height="175" rx="10" fill="#1e3a8a" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="46" y="117" class="t-group" fill="#93c5fd">Stage A: Time-Aware Discovery &amp; Enrichment</text>
+<rect x="52" y="140" width="160" height="74" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="132.0" y="164" text-anchor="middle" class="t-head">Research Request</text>
+<text x="132.0" y="180" text-anchor="middle" class="t-body">query + freshness</text>
+<line x1="212" y1="177" x2="237" y2="177" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="237" y="140" width="160" height="74" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="317.0" y="164" text-anchor="middle" class="t-head">Query Expansion</text>
+<text x="317.0" y="180" text-anchor="middle" class="t-body">3-6 LLM variants</text>
+<line x1="397" y1="177" x2="422" y2="177" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="422" y="140" width="160" height="74" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="502.0" y="164" text-anchor="middle" class="t-head">Search Record</text>
+<text x="502.0" y="180" text-anchor="middle" class="t-body">Runtime UTC + TZ</text>
+<line x1="582" y1="177" x2="607" y2="177" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="607" y="140" width="160" height="74" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="687.0" y="164" text-anchor="middle" class="t-head">GitHub Discovery</text>
+<text x="687.0" y="180" text-anchor="middle" class="t-body">Read-only GET</text>
+<line x1="767" y1="177" x2="792" y2="177" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="792" y="140" width="160" height="74" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="872.0" y="164" text-anchor="middle" class="t-head">Enrichment</text>
+<text x="872.0" y="180" text-anchor="middle" class="t-body">Commits, License, Sec</text>
+<line x1="952" y1="177" x2="977" y2="177" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="977" y="140" width="160" height="74" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1057.0" y="164" text-anchor="middle" class="t-head">Hard Filters</text>
+<text x="1057.0" y="180" text-anchor="middle" class="t-body">Archived, License, Lang</text>
+<rect x="32" y="295" width="1136" height="185" rx="10" fill="#164e63" fill-opacity="0.22" stroke="#0891b2" stroke-width="1.5"/>
+<text x="46" y="317" class="t-group" fill="#67e8f9">Stage B: Hybrid Retrieval, Fusion &amp; Reranking</text>
+<rect x="52" y="345" width="170" height="54" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="137.0" y="369" text-anchor="middle" class="t-head">Lexical: BM25</text>
+<text x="137.0" y="385" text-anchor="middle" class="t-body">README, desc, topics</text>
+<rect x="52" y="410" width="170" height="54" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="137.0" y="434" text-anchor="middle" class="t-head">Semantic: pgvector</text>
+<text x="137.0" y="450" text-anchor="middle" class="t-body">Dense embeddings</text>
+<rect x="270" y="375" width="165" height="64" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="352.5" y="399" text-anchor="middle" class="t-head">RRF Fusion</text>
+<text x="352.5" y="415" text-anchor="middle" class="t-body">Reciprocal Rank (k~60)</text>
+<rect x="480" y="375" width="165" height="64" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="562.5" y="399" text-anchor="middle" class="t-head">MMR Diversity</text>
+<text x="562.5" y="415" text-anchor="middle" class="t-body">Avoid near-duplicates</text>
+<rect x="690" y="375" width="185" height="64" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="782.5" y="399" text-anchor="middle" class="t-head">Cross-Encoder</text>
+<text x="782.5" y="415" text-anchor="middle" class="t-body">Rerank top-K (K=30)</text>
+<rect x="920" y="375" width="225" height="64" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1032.5" y="399" text-anchor="middle" class="t-head">Score Composition</text>
+<text x="1032.5" y="415" text-anchor="middle" class="t-body">0.5*Rel + 0.25*Fresh + 0.25*Qual</text>
+<line x1="222" y1="372" x2="270" y2="398" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="222" y1="437" x2="270" y2="415" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="435" y1="407" x2="480" y2="407" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="645" y1="407" x2="690" y2="407" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="875" y1="407" x2="920" y2="407" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="1057,214 1057,282 137,282 137,345" fill="none" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="536.1" y="267" width="127.8" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="600" y="278" text-anchor="middle" class="t-edge">filtered candidates</text>
+<rect x="32" y="505" width="1136" height="115" rx="10" fill="#064e3b" fill-opacity="0.22" stroke="#059669" stroke-width="1.5"/>
+<text x="46" y="527" class="t-group" fill="#6ee7b7">Stage C: Compatibility &amp; Verified Output</text>
+<rect x="52" y="542" width="320" height="62" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="212.0" y="566" text-anchor="middle" class="t-head">Compatibility Analysis</text>
+<text x="212.0" y="582" text-anchor="middle" class="t-body">Engines, Peer Deps, License, ESM/CJS</text>
+<rect x="420" y="542" width="340" height="62" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="590.0" y="566" text-anchor="middle" class="t-head">Guardrails &amp; Evidence Snapshots</text>
+<text x="590.0" y="582" text-anchor="middle" class="t-body">Unavailable != 0/1 · No Fabrication</text>
+<rect x="808" y="542" width="340" height="62" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="978.0" y="566" text-anchor="middle" class="t-head">ResearchReport (rr_...)</text>
+<text x="978.0" y="582" text-anchor="middle" class="t-body">candidates[], rejected[], caveats[]</text>
+<line x1="1032" y1="439" x2="1032" y2="492" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<polyline points="1032,492 212,492 212,542" fill="none" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<line x1="372" y1="573" x2="420" y2="573" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<line x1="760" y1="573" x2="808" y2="573" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+</svg>

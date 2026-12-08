@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 545" width="1170" height="545" role="img" aria-label="Chronix — Implementation Roadmap &amp; Milestones">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1170" height="545" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — Implementation Roadmap &amp; Milestones</text>
+  <text x="32" y="60" class="t-sub">Phase 0-10 dependency graph and exit-criteria milestones M1-M5</text>
+  <line x1="32" y1="74" x2="1138" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="45" y="130" width="160" height="58" rx="8" fill="#1e293b" fill-opacity="0.88" stroke="#475569" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="125.0" y="154" text-anchor="middle" class="t-head">P0: Foundations</text>
+<text x="125.0" y="170" text-anchor="middle" class="t-body">Contracts, Monorepo, CI</text>
+<rect x="230" y="130" width="160" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="310.0" y="154" text-anchor="middle" class="t-head">P1: Local Runtime</text>
+<text x="310.0" y="170" text-anchor="middle" class="t-body">Hono, RO FS Gateway, Audit</text>
+<rect x="415" y="130" width="160" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="495.0" y="154" text-anchor="middle" class="t-head">P2: Workspace Intel</text>
+<text x="495.0" y="170" text-anchor="middle" class="t-body">Indexer, Deps, Chunks</text>
+<rect x="600" y="130" width="160" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="680.0" y="154" text-anchor="middle" class="t-head">P3: Chat + Agents</text>
+<text x="680.0" y="170" text-anchor="middle" class="t-body">Next.js, Router, LangGraph</text>
+<rect x="785" y="130" width="160" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="865.0" y="154" text-anchor="middle" class="t-head">P4: GitHub Research</text>
+<text x="865.0" y="170" text-anchor="middle" class="t-body">Time-aware, Dual-time</text>
+<rect x="970" y="130" width="160" height="58" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1050.0" y="154" text-anchor="middle" class="t-head">P5: Retrieval+Compat</text>
+<text x="1050.0" y="170" text-anchor="middle" class="t-body">BM25+vec, RRF, Rerank</text>
+<rect x="600" y="275" width="160" height="58" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="680.0" y="299" text-anchor="middle" class="t-head">P6: Diagrams</text>
+<text x="680.0" y="315" text-anchor="middle" class="t-body">Mermaid, Traceability</text>
+<rect x="970" y="275" width="160" height="58" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1050.0" y="299" text-anchor="middle" class="t-head">P7: Sandbox + Cleanup</text>
+<text x="1050.0" y="315" text-anchor="middle" class="t-body">Docker, Label Verify</text>
+<rect x="785" y="405" width="160" height="58" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="865.0" y="429" text-anchor="middle" class="t-head">P8: Eval + Memory</text>
+<text x="865.0" y="445" text-anchor="middle" class="t-body">7-Dim, Currency, Reuse</text>
+<rect x="415" y="405" width="160" height="58" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="495.0" y="429" text-anchor="middle" class="t-head">P9: Full Dashboard</text>
+<text x="495.0" y="445" text-anchor="middle" class="t-body">Idea, Agent, Security UI</text>
+<rect x="160" y="405" width="160" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="240.0" y="429" text-anchor="middle" class="t-head">P10: Hardening</text>
+<text x="240.0" y="445" text-anchor="middle" class="t-body">Red-team, Benchmarks, v1</text>
+<rect x="785" y="275" width="150" height="58" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="860.0" y="299" text-anchor="middle" class="t-head">M1: First Deliverable</text>
+<text x="860.0" y="315" text-anchor="middle" class="t-body">Analyzer+Research+Viz</text>
+<rect x="45" y="495" width="181.0" height="20" rx="10" fill="#78350f" stroke="#d97706" stroke-width="1"/>
+<text x="135.5" y="508.5" text-anchor="middle" class="t-badge" fill="#fcd34d">M1: Phases 0-4, 6 (Basic)</text>
+<rect x="265" y="495" width="200.79999999999998" height="20" rx="10" fill="#164e63" stroke="#0891b2" stroke-width="1"/>
+<text x="365.4" y="508.5" text-anchor="middle" class="t-badge" fill="#67e8f9">M2: Phase 5 (Smart Research)</text>
+<rect x="505" y="495" width="187.6" height="20" rx="10" fill="#881337" stroke="#e11d48" stroke-width="1"/>
+<text x="598.8" y="508.5" text-anchor="middle" class="t-badge" fill="#fda4af">M3: Phase 7 (Safe Sandbox)</text>
+<rect x="735" y="495" width="161.2" height="20" rx="10" fill="#581c87" stroke="#9333ea" stroke-width="1"/>
+<text x="815.6" y="508.5" text-anchor="middle" class="t-badge" fill="#d8b4fe">M4: Phase 8 (Learning)</text>
+<rect x="945" y="495" width="161.2" height="20" rx="10" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+<text x="1025.6" y="508.5" text-anchor="middle" class="t-badge" fill="#6ee7b7">M5: Phases 9-10 (v1.0)</text>
+<line x1="205" y1="159" x2="230" y2="159" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="390" y1="159" x2="415" y2="159" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="575" y1="159" x2="600" y2="159" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="760" y1="159" x2="785" y2="159" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="945" y1="159" x2="970" y2="159" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="495" y1="188" x2="600" y2="290" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="680" y1="188" x2="680" y2="275" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="865" y1="188" x2="865" y2="275" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<line x1="760" y1="304" x2="785" y2="304" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<line x1="1050" y1="188" x2="1050" y2="275" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1050" y1="333" x2="945" y2="425" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="680" y1="333" x2="550" y2="405" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="785" y1="434" x2="575" y2="434" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="415" y1="434" x2="320" y2="434" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+</svg>

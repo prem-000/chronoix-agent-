@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/package-verification.schema.json",
+  "title": "PackageVerification",
+  "description": "Mode B evidence-first verification result for a single package. Unknown fields use explicit unavailable; never fabricate.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "package",
+    "existence",
+    "name_risk",
+    "activity",
+    "license",
+    "security",
+    "install_scripts",
+    "compatibility",
+    "verdict",
+    "evidence_refs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "package": {
+      "type": "object",
+      "required": ["ecosystem", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "ecosystem": {
+          "$ref": "common.defs.schema.json#/$defs/PackageEcosystem"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requested_version": {
+          "type": ["string", "null"]
+        },
+        "resolved_version": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "existence": {
+      "oneOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/Retrievable"
+        },
+        {
+          "type": "object",
+          "required": ["status", "retrieved_at", "source_url"],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "does_not_exist"
+            },
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        }
+      ]
+    },
+    "name_risk": {
+      "type": "object",
+      "required": ["signals", "result"],
+      "additionalProperties": false,
+      "properties": {
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "severity", "message"],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "severity": {
+                "type": "string",
+                "enum": ["info", "warn", "high"]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "result": {
+          "type": "string",
+          "enum": ["pass", "warn", "unknown"]
+        }
+      }
+    },
+    "activity": {
+      "$ref": "repository-candidate.schema.json#/properties/activity"
+    },
+    "deprecation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["deprecated", "retrieved_at"],
+          "additionalProperties": false,
+          "properties": {
+            "deprecated": {
+              "type": "boolean"
+            },
+            "message": {
+              "type": ["string", "null"]
+            },
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "repository_url": {
+      "$ref": "common.defs.schema.json#/$defs/RetrievableString"
+    },
+    "license": {
+      "$ref": "repository-candidate.schema.json#/properties/license"
+    },
+    "security": {
+      "$ref": "repository-candidate.schema.json#/properties/security"
+    },
+    "install_scripts": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["present", "scripts", "retrieved_at"],
+          "additionalProperties": false,
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "scripts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["hook", "command"],
+                "additionalProperties": false,
+                "properties": {
+                  "hook": {
+                    "type": "string",
+                    "enum": ["preinstall", "install", "postinstall", "prepare"]
+                  },
+                  "command": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["checks"],
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "$ref": "repository-candidate.schema.json#/properties/compatibility/properties/checks"
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "relevance",
+        "evidence",
+        "freshness",
+        "compatibility",
+        "security",
+        "completeness",
+        "execution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "relevance": { "$ref": "#/$defs/DimensionSummary" },
+        "evidence": { "$ref": "#/$defs/DimensionSummary" },
+        "freshness": { "$ref": "#/$defs/DimensionSummary" },
+        "compatibility": { "$ref": "#/$defs/DimensionSummary" },
+        "security": { "$ref": "#/$defs/DimensionSummary" },
+        "completeness": { "$ref": "#/$defs/DimensionSummary" },
+        "execution": { "$ref": "#/$defs/DimensionSummary" }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["label", "counts", "reasons"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": [
+            "Do not install",
+            "Install with caution",
+            "Looks fine to try",
+            "Cannot decide, missing evidence"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "required": ["pass", "warn", "fail", "not_evaluated"],
+          "additionalProperties": false,
+          "properties": {
+            "pass": { "type": "integer", "minimum": 0 },
+            "warn": { "type": "integer", "minimum": 0 },
+            "fail": { "type": "integer", "minimum": 0 },
+            "not_evaluated": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+      }
+    }
+  },
+  "$defs": {
+    "DimensionSummary": {
+      "type": "object",
+      "required": ["result", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "$ref": "common.defs.schema.json#/$defs/EvaluationResult"
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

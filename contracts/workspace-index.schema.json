@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/workspace-index.schema.json",
+  "title": "WorkspaceIndex",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workspace_id",
+    "status",
+    "indexed_at",
+    "stack",
+    "file_count",
+    "dependencies",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "workspace_id": {
+      "$ref": "common.defs.schema.json#/$defs/WorkspaceId"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["not_indexed", "indexing", "indexed"]
+    },
+    "indexed_at": {
+      "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp"
+    },
+    "stack": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "file_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "oneOf": [
+        { "type": "string" },
+        { "$ref": "common.defs.schema.json#/$defs/Unavailable" }
+      ]
+    },
+    "chunk_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stack_details": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "dependency_graph": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "architecture_summary": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

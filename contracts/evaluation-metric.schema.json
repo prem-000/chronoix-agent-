@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/evaluation-metric.schema.json",
+  "title": "EvaluationMetric",
+  "type": "object",
+  "required": ["name", "value", "unit"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "value": { "type": "number" },
+    "unit": { "type": "string", "enum": ["ratio", "score", "ms", "count", "usd"] },
+    "threshold_min": { "type": "number" },
+    "threshold_max": { "type": "number" },
+    "passed": { "type": "boolean" }
+  }
+}

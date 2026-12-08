@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "workspace_id": "ws_01JE6A1B2C3D4E5F6G7H8J9K0P",
+  "status": "not_indexed",
+  "indexed_at": {
+    "status": "unavailable",
+    "reason": "Workspace indexing is scheduled for Phase 2"
+  },
+  "stack": [],
+  "file_count": 0,
+  "dependencies": [],
+  "summary": {
+    "status": "unavailable",
+    "reason": "Workspace indexing is scheduled for Phase 2"
+  }
+}

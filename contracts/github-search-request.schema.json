@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/github-search-request.schema.json",
+  "title": "GitHubSearchRequest",
+  "type": "object",
+  "required": ["schema_version", "query"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "query": { "type": "string", "minLength": 1 },
+    "required_technologies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "optional_technologies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "max_repositories": { "type": "integer", "minimum": 1, "maximum": 25 },
+    "include_private": { "type": "boolean" },
+    "authorized_private_repos": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "relevance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "implementation": { "type": "number", "minimum": 0, "maximum": 1 },
+        "freshness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "maintenance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "completeness": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

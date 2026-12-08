@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 645" width="1200" height="645" role="img" aria-label="Chronix — End-to-End Workflows">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="645" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — End-to-End Workflows</text>
+  <text x="32" y="60" class="t-sub">Master intent routing into Workspace, Research, Experiment, and Learning pipelines</text>
+  <line x1="32" y1="74" x2="1168" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="32" y="95" width="230" height="525" rx="10" fill="#312e81" fill-opacity="0.22" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="46" y="117" class="t-group" fill="#c7d2fe">1. Master Intent Router</text>
+<rect x="52" y="135" width="190" height="46" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="147.0" y="162.0" text-anchor="middle" class="t-head">User Message</text>
+<rect x="52" y="205" width="190" height="50" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="147.0" y="229" text-anchor="middle" class="t-head">Intent Classification</text>
+<text x="147.0" y="245" text-anchor="middle" class="t-body">Planner + Policy</text>
+<rect x="52" y="285" width="190" height="42" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="147.0" y="310.0" text-anchor="middle" class="t-head">Understand project</text>
+<rect x="52" y="345" width="190" height="42" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="147.0" y="370.0" text-anchor="middle" class="t-head">Find library / approach</text>
+<rect x="52" y="405" width="190" height="42" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="147.0" y="430.0" text-anchor="middle" class="t-head">Evaluate idea</text>
+<rect x="52" y="465" width="190" height="42" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="147.0" y="490.0" text-anchor="middle" class="t-head">Test dependency</text>
+<rect x="52" y="525" width="190" height="42" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="147.0" y="550.0" text-anchor="middle" class="t-head">Memory question</text>
+<line x1="147" y1="181" x2="147" y2="205" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="147" y1="255" x2="147" y2="285" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="292" y="95" width="876" height="120" rx="10" fill="#064e3b" fill-opacity="0.22" stroke="#059669" stroke-width="1.5"/>
+<text x="306" y="117" class="t-group" fill="#6ee7b7">2. Workspace Analysis Flow</text>
+<rect x="310" y="135" width="128" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="374.0" y="168.0" text-anchor="middle" class="t-head">Authorize Folder</text>
+<line x1="438" y1="164" x2="452" y2="164" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="452" y="135" width="128" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="516.0" y="168.0" text-anchor="middle" class="t-head">Read-only Mount</text>
+<line x1="580" y1="164" x2="594" y2="164" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="594" y="135" width="128" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="658.0" y="168.0" text-anchor="middle" class="t-head">Scan + Ignore Rules</text>
+<line x1="722" y1="164" x2="736" y2="164" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="736" y="135" width="128" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="800.0" y="168.0" text-anchor="middle" class="t-head">Detect Stack</text>
+<line x1="864" y1="164" x2="878" y2="164" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="878" y="135" width="128" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="942.0" y="168.0" text-anchor="middle" class="t-head">Dep Graph + Chunks</text>
+<line x1="1006" y1="164" x2="1020" y2="164" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="1020" y="135" width="128" height="58" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1084.0" y="168.0" text-anchor="middle" class="t-head">SQLite + pgvector</text>
+<rect x="292" y="230" width="876" height="120" rx="10" fill="#1e3a8a" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="306" y="252" class="t-group" fill="#93c5fd">3. Research &amp; Recommend Flow</text>
+<rect x="310" y="270" width="128" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="374.0" y="303.0" text-anchor="middle" class="t-head">Memory Lookup</text>
+<line x1="438" y1="299" x2="452" y2="299" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="452" y="270" width="128" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="516.0" y="303.0" text-anchor="middle" class="t-head">Currency Check</text>
+<line x1="580" y1="299" x2="594" y2="299" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="594" y="270" width="128" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="658.0" y="303.0" text-anchor="middle" class="t-head">Search Timestamp</text>
+<line x1="722" y1="299" x2="736" y2="299" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="736" y="270" width="128" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="800.0" y="303.0" text-anchor="middle" class="t-head">GitHub Discovery</text>
+<line x1="864" y1="299" x2="878" y2="299" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="878" y="270" width="128" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="942.0" y="303.0" text-anchor="middle" class="t-head">Hybrid Rank + Compat</text>
+<line x1="1006" y1="299" x2="1020" y2="299" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="1020" y="270" width="128" height="58" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1084.0" y="303.0" text-anchor="middle" class="t-head">7-Dim Evaluation</text>
+<rect x="292" y="365" width="876" height="120" rx="10" fill="#881337" fill-opacity="0.22" stroke="#e11d48" stroke-width="1.5"/>
+<text x="306" y="387" class="t-group" fill="#fda4af">4. Experiment &amp; Cleanup Flow</text>
+<rect x="310" y="405" width="128" height="58" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="374.0" y="438.0" text-anchor="middle" class="t-head">User Approval Gate</text>
+<line x1="438" y1="434" x2="452" y2="434" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="452" y="405" width="128" height="58" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="516.0" y="438.0" text-anchor="middle" class="t-head">Labeled Sandbox</text>
+<line x1="580" y1="434" x2="594" y2="434" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="594" y="405" width="128" height="58" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="658.0" y="438.0" text-anchor="middle" class="t-head">RO Snapshot Copy</text>
+<line x1="722" y1="434" x2="736" y2="434" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="736" y="405" width="128" height="58" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="800.0" y="438.0" text-anchor="middle" class="t-head">Install &amp; Run Tests</text>
+<line x1="864" y1="434" x2="878" y2="434" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="878" y="405" width="128" height="58" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="942.0" y="438.0" text-anchor="middle" class="t-head">Remove Labeled Res.</text>
+<line x1="1006" y1="434" x2="1020" y2="434" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="1020" y="405" width="128" height="58" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1084.0" y="438.0" text-anchor="middle" class="t-head">Verify 0 Residue</text>
+<rect x="292" y="500" width="876" height="120" rx="10" fill="#164e63" fill-opacity="0.22" stroke="#0891b2" stroke-width="1.5"/>
+<text x="306" y="522" class="t-group" fill="#67e8f9">5. Continuous Learning Flow</text>
+<rect x="310" y="540" width="128" height="58" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="374.0" y="573.0" text-anchor="middle" class="t-head">Collect Evidence</text>
+<line x1="438" y1="569" x2="452" y2="569" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="452" y="540" width="128" height="58" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="516.0" y="573.0" text-anchor="middle" class="t-head">Reliability Check</text>
+<line x1="580" y1="569" x2="594" y2="569" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="594" y="540" width="128" height="58" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="658.0" y="573.0" text-anchor="middle" class="t-head">Classify Finding</text>
+<line x1="722" y1="569" x2="736" y2="569" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="736" y="540" width="128" height="58" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="800.0" y="573.0" text-anchor="middle" class="t-head">Secret + PII Scan</text>
+<line x1="864" y1="569" x2="878" y2="569" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="878" y="540" width="128" height="58" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="942.0" y="573.0" text-anchor="middle" class="t-head">Dedupe / Merge</text>
+<line x1="1006" y1="569" x2="1020" y2="569" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1020" y="540" width="128" height="58" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1084.0" y="573.0" text-anchor="middle" class="t-head">Permanent Memory</text>
+<line x1="242" y1="306" x2="292" y2="155" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<line x1="242" y1="366" x2="292" y2="290" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<line x1="242" y1="486" x2="292" y2="425" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<line x1="242" y1="546" x2="292" y2="560" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+</svg>

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "workspace_id": "ws_01JE6A1B2C3D4E5F6G7H8J9K0P",
+  "status": "corrupted",
+  "indexed_at": {
+    "status": "unavailable",
+    "reason": "test"
+  },
+  "stack": [],
+  "file_count": 0,
+  "dependencies": [],
+  "summary": "bad"
+}

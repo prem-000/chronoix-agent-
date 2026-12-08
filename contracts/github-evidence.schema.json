@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/github-evidence.schema.json",
+  "title": "GitHubEvidence",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "repository",
+    "technology",
+    "strength",
+    "status",
+    "source_url",
+    "file_path",
+    "retrieved_at",
+    "claim"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "evidence_id": { "$ref": "common.defs.schema.json#/$defs/EvidenceId" },
+    "repository": { "type": "string", "minLength": 3 },
+    "technology": { "type": "string", "minLength": 1 },
+    "strength": {
+      "type": "string",
+      "enum": [
+        "dependency_manifest",
+        "lockfile_entry",
+        "source_usage",
+        "config_file",
+        "readme_mention",
+        "discovery_only"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["verified", "weak", "unverified", "unavailable"]
+    },
+    "source_url": { "$ref": "common.defs.schema.json#/$defs/Url" },
+    "file_path": { "type": "string" },
+    "line_range": {
+      "oneOf": [{ "type": "string" }, { "type": "null" }]
+    },
+    "retrieved_at": { "$ref": "common.defs.schema.json#/$defs/Timestamp" },
+    "claim": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/audit-event.schema.json",
+  "title": "AuditEvent",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "seq",
+    "timestamp_utc",
+    "timestamp_local",
+    "timezone",
+    "trace_id",
+    "actor",
+    "action",
+    "target",
+    "outcome",
+    "details",
+    "prev_hash",
+    "hash"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "id": {
+      "$ref": "common.defs.schema.json#/$defs/AuditId"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp_utc": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "timestamp_local": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "timezone": {
+      "$ref": "common.defs.schema.json#/$defs/IanaTimezone"
+    },
+    "trace_id": {
+      "$ref": "common.defs.schema.json#/$defs/TraceId"
+    },
+    "actor": {
+      "type": "object",
+      "required": ["type", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["user", "agent", "system"]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "workspace.authorized",
+        "workspace.revoked",
+        "workspace.integrity_verified",
+        "workspace.integrity_mismatch",
+        "fs.read",
+        "fs.list",
+        "fs.access_denied",
+        "fs.write_denied",
+        "github.request",
+        "registry.request",
+        "report.written",
+        "llm.request",
+        "experiment.started",
+        "experiment.finished",
+        "cleanup.started",
+        "cleanup.verified",
+        "cleanup.failed",
+        "memory.write",
+        "memory.delete",
+        "settings.changed",
+        "permission.granted",
+        "permission.revoked",
+        "api.request_denied"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["allowed", "denied", "error"]
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "prev_hash": {
+      "$ref": "common.defs.schema.json#/$defs/Sha256"
+    },
+    "hash": {
+      "$ref": "common.defs.schema.json#/$defs/Sha256"
+    }
+  }
+}

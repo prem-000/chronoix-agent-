@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/evaluation-baseline.schema.json",
+  "title": "EvaluationBaseline",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "baseline_id",
+    "dataset_version",
+    "algorithm_version",
+    "metrics",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "baseline_id": { "type": "string", "minLength": 1 },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "algorithm_version": { "type": "string", "minLength": 1 },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "created_at": { "$ref": "common.defs.schema.json#/$defs/Timestamp" }
+  }
+}

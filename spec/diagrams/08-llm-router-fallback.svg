@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 605" width="1200" height="605" role="img" aria-label="Chronix — LLM Router &amp; Fallback">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="605" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — LLM Router &amp; Fallback</text>
+  <text x="32" y="60" class="t-sub">Provider abstraction, task profiles, data egress policy, and graceful degradation to evidence-only mode</text>
+  <line x1="32" y1="74" x2="1168" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="32" y="95" width="1136" height="225" rx="10" fill="#581c87" fill-opacity="0.22" stroke="#9333ea" stroke-width="1.5"/>
+<text x="46" y="117" class="t-group" fill="#d8b4fe">1. LLM Router &amp; Data Egress Architecture</text>
+<rect x="52" y="175" width="130" height="64" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="117.0" y="199" text-anchor="middle" class="t-head">Agents</text>
+<text x="117.0" y="215" text-anchor="middle" class="t-body">LLMRequest</text>
+<rect x="215" y="175" width="185" height="64" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="307.5" y="197" text-anchor="middle" class="t-head">Egress &amp; Redaction</text>
+<text x="307.5" y="213" text-anchor="middle" class="t-body">local_only | snippets</text>
+<text x="307.5" y="227" text-anchor="middle" class="t-body">Secret scan + hash log</text>
+<rect x="435" y="175" width="195" height="64" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="532.5" y="197" text-anchor="middle" class="t-head">Task Profile Selector</text>
+<text x="532.5" y="213" text-anchor="middle" class="t-body">planning · code_analysis</text>
+<text x="532.5" y="227" text-anchor="middle" class="t-body">synthesis · judge · embed</text>
+<rect x="685" y="109" width="175" height="38" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="772.5" y="132.0" text-anchor="middle" class="t-head">OpenCode Adapter</text>
+<line x1="630" y1="207" x2="685" y2="128" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="860" y1="128" x2="920" y2="207" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="685" y="159" width="175" height="38" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="772.5" y="182.0" text-anchor="middle" class="t-head">Big Pickle Adapter</text>
+<line x1="630" y1="207" x2="685" y2="178" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="860" y1="178" x2="920" y2="207" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="685" y="209" width="175" height="38" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="772.5" y="232.0" text-anchor="middle" class="t-head">OpenAI-Compatible</text>
+<line x1="630" y1="207" x2="685" y2="228" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="860" y1="228" x2="920" y2="207" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="685" y="259" width="175" height="38" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="772.5" y="282.0" text-anchor="middle" class="t-head">Local (Ollama)</text>
+<line x1="630" y1="207" x2="685" y2="278" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="860" y1="278" x2="920" y2="207" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="920" y="175" width="220" height="64" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1030.0" y="197" text-anchor="middle" class="t-head">Normalizer &amp; Audit</text>
+<text x="1030.0" y="213" text-anchor="middle" class="t-body">Schema repair (1 retry)</text>
+<text x="1030.0" y="227" text-anchor="middle" class="t-body">Token/cost telemetry</text>
+<line x1="182" y1="207" x2="215" y2="207" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="400" y1="207" x2="435" y2="207" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="32" y="345" width="1136" height="235" rx="10" fill="#78350f" fill-opacity="0.22" stroke="#d97706" stroke-width="1.5"/>
+<text x="46" y="367" class="t-group" fill="#fcd34d">2. Selection, Retry &amp; Fallback State Machine</text>
+<rect x="52" y="415" width="150" height="60" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="127.0" y="439" text-anchor="middle" class="t-head">Eligible Providers</text>
+<text x="127.0" y="455" text-anchor="middle" class="t-body">Healthy + Policy Fit</text>
+<rect x="235" y="415" width="155" height="60" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="312.5" y="439" text-anchor="middle" class="t-head">Try Provider 1</text>
+<text x="312.5" y="455" text-anchor="middle" class="t-body">Profile preference</text>
+<rect x="435" y="378" width="185" height="52" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="527.5" y="402" text-anchor="middle" class="t-head">Retryable (429/5xx)</text>
+<text x="527.5" y="418" text-anchor="middle" class="t-body">Exp backoff + jitter (&lt;=2)</text>
+<rect x="435" y="470" width="185" height="52" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="527.5" y="494" text-anchor="middle" class="t-head">Try Provider 2 / Fallback</text>
+<text x="527.5" y="510" text-anchor="middle" class="t-body">Circuit breaker on fatal</text>
+<rect x="690" y="378" width="175" height="52" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="777.5" y="402" text-anchor="middle" class="t-head">Return LLMResponse</text>
+<text x="777.5" y="418" text-anchor="middle" class="t-body">Validated JSON/Text</text>
+<rect x="690" y="470" width="240" height="60" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="810.0" y="494" text-anchor="middle" class="t-head">Evidence-Only Response</text>
+<text x="810.0" y="510" text-anchor="middle" class="t-body">No LLM prose · llm_unavailable</text>
+<line x1="202" y1="445" x2="235" y2="445" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="390" y1="430" x2="435" y2="404" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<rect x="373.4" y="400.0" width="78.2" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="412.5" y="411.0" text-anchor="middle" class="t-edge">429/timeout</text>
+<line x1="390" y1="460" x2="435" y2="496" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="379.6" y="461.0" width="65.80000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="412.5" y="472.0" text-anchor="middle" class="t-edge">401/fatal</text>
+<line x1="620" y1="404" x2="690" y2="404" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="642.0" y="387.0" width="26" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="655.0" y="398.0" text-anchor="middle" class="t-edge">ok</text>
+<line x1="527" y1="430" x2="527" y2="470" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="494.1" y="433.0" width="65.80000000000001" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="527.0" y="444.0" text-anchor="middle" class="t-edge">exhausted</text>
+<line x1="620" y1="496" x2="690" y2="496" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="619.0" y="479.0" width="72.0" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="655.0" y="490.0" text-anchor="middle" class="t-edge">all failed</text>
+<polyline points="620,480 655,480 655,418 690,418" fill="none" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="642.0" y="441" width="26" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="655" y="452" text-anchor="middle" class="t-edge">ok</text>
+
+</svg>

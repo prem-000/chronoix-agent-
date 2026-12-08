@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "model": "gpt-4o-mini",
+  "messages": [
+    { "role": "user", "content": "Summarize the workspace stack." }
+  ],
+  "temperature": 0.2,
+  "max_tokens": 1024,
+  "timeout_ms": 15000
+}

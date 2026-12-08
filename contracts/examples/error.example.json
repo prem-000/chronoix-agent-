@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "error": {
+    "code": "write_denied",
+    "message": "Write operation 'PUT' is denied: Chronix workspaces are read-only by construction",
+    "trace_id": "task_01JE6A1B2C3D4E5F6G7H8J9K0N"
+  }
+}

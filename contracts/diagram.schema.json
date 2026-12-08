@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/diagram.schema.json",
+  "title": "Diagram",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "diagram_id",
+    "version",
+    "diagram_type",
+    "title",
+    "nodes",
+    "edges",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "diagram_id": {
+      "$ref": "common.defs.schema.json#/$defs/DiagramId"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "diagram_type": {
+      "type": "string",
+      "enum": [
+        "architecture",
+        "dependency",
+        "sequence",
+        "data_flow",
+        "component",
+        "module",
+        "research_comparison",
+        "agent_execution"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conversation_id": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/ConversationId" },
+        { "type": "null" }
+      ]
+    },
+    "workspace_id": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/WorkspaceId" },
+        { "type": "null" }
+      ]
+    },
+    "source_tree_hash": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/Sha256" },
+        { "type": "null" }
+      ]
+    },
+    "report_id": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/ResearchReportId" },
+        { "type": "null" }
+      ]
+    },
+    "renderer_preference": {
+      "type": "string",
+      "enum": ["react_flow", "mermaid"]
+    },
+    "layout_mode": {
+      "type": "string",
+      "enum": ["TB", "LR", "TREE", "LAYERED", "HIERARCHICAL"]
+    },
+    "mermaid_source": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "node_type", "evidence_refs"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "node_type": {
+            "type": "string",
+            "enum": [
+              "application",
+              "module",
+              "service",
+              "package",
+              "database",
+              "datastore",
+              "entrypoint",
+              "agent",
+              "tool",
+              "external_api",
+              "external",
+              "group"
+            ]
+          },
+          "description": { "type": "string" },
+          "verification_status": {
+            "type": "string",
+            "enum": ["Verified", "Inferred", "Unverified", "Unavailable", "Conflicting"]
+          },
+          "conflict_note": { "type": "string" },
+          "collapsed": { "type": "boolean" },
+          "group_id": { "type": "string" },
+          "parent_id": { "type": "string" },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+            }
+          },
+          "layout": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "width": { "type": "number" },
+              "height": { "type": "number" }
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "relationship", "evidence_refs"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "target": { "type": "string", "minLength": 1 },
+          "relationship": {
+            "type": "string",
+            "enum": ["depends_on", "imports", "calls", "reads", "writes", "contains", "triggers"]
+          },
+          "label": { "type": "string" },
+          "verification_status": {
+            "type": "string",
+            "enum": ["Verified", "Inferred", "Unverified", "Unavailable", "Conflicting"]
+          },
+          "conflict_note": { "type": "string" },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "parent_id": { "type": "string" },
+          "collapsed": { "type": "boolean" }
+        }
+      }
+    },
+    "evidence_store": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "retrieved_at"],
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": { "$ref": "common.defs.schema.json#/$defs/EvidenceId" },
+          "file_path": { "type": "string" },
+          "line_start": { "type": "integer", "minimum": 1 },
+          "line_end": { "type": "integer", "minimum": 1 },
+          "source_url": { "$ref": "common.defs.schema.json#/$defs/Url" },
+          "retrieved_at": { "$ref": "common.defs.schema.json#/$defs/Timestamp" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "renderer_hints": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["TB", "BT", "LR", "RL"]
+        },
+        "algorithm": { "type": "string" }
+      }
+    },
+    "created_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    }
+  }
+}

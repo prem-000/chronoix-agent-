@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/project-discovery-result.schema.json",
+  "title": "ProjectDiscoveryResult",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "projectName",
+    "workspaceId",
+    "projectRoot",
+    "detectedLanguage",
+    "detectedFramework",
+    "projectType",
+    "matchMethod",
+    "matchScore",
+    "evidenceFiles",
+    "candidateProjects",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ProjectMatchMethod": {
+      "type": "string",
+      "enum": [
+        "exact_workspace_name",
+        "case_insensitive_workspace_name",
+        "exact_folder_name",
+        "case_insensitive_folder_name",
+        "exact_manifest_name",
+        "case_insensitive_manifest_name",
+        "exact_alias",
+        "case_insensitive_alias",
+        "normalized_name",
+        "readme_heading",
+        "explicit_workspace_id",
+        "single_authorized_workspace",
+        "none"
+      ]
+    },
+    "NullableString": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "ProjectDiscoveryCandidate": {
+      "type": "object",
+      "required": [
+        "workspaceId",
+        "workspaceName",
+        "projectName",
+        "projectRoot",
+        "matchMethod",
+        "matchScore",
+        "detectedLanguage",
+        "detectedFramework",
+        "projectType",
+        "evidenceFiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "workspaceId": {
+          "$ref": "common.defs.schema.json#/$defs/WorkspaceId"
+        },
+        "workspaceName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectRoot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matchMethod": {
+          "$ref": "#/$defs/ProjectMatchMethod"
+        },
+        "matchScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "detectedLanguage": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "detectedFramework": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "projectType": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "evidenceFiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "FOUND",
+        "MULTIPLE_MATCHES",
+        "NOT_FOUND",
+        "ACCESS_DENIED",
+        "INVALID_PATH"
+      ]
+    },
+    "projectName": {
+      "$ref": "#/$defs/NullableString"
+    },
+    "workspaceId": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/WorkspaceId" },
+        { "type": "null" }
+      ]
+    },
+    "projectRoot": {
+      "$ref": "#/$defs/NullableString"
+    },
+    "detectedLanguage": {
+      "$ref": "#/$defs/NullableString"
+    },
+    "detectedFramework": {
+      "$ref": "#/$defs/NullableString"
+    },
+    "projectType": {
+      "$ref": "#/$defs/NullableString"
+    },
+    "matchMethod": {
+      "$ref": "#/$defs/ProjectMatchMethod"
+    },
+    "matchScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "evidenceFiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "candidateProjects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ProjectDiscoveryCandidate"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

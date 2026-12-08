@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "step_id": "step_01JE6A1B2C3D4E5F6G7H8J9K0M",
+  "index": 0,
+  "title": "Detect project stack and manifests",
+  "agent": "workspace",
+  "status": "completed",
+  "evidence_refs": ["ev_01JE6A1B2C3D4E5F6G7H8J9K0P"],
+  "started_at": "2026-12-03T16:30:00.000Z",
+  "completed_at": "2026-12-03T16:30:01.000Z"
+}

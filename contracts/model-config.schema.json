@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/model-config.schema.json",
+  "title": "ModelConfig",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "provider_id",
+    "model",
+    "base_url",
+    "enabled"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "provider_id": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "base_url": { "$ref": "common.defs.schema.json#/$defs/Url" },
+    "enabled": { "type": "boolean" },
+    "priority": { "type": "integer", "minimum": 0 },
+    "timeout_ms": { "type": "integer", "minimum": 100 },
+    "max_retries": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "supports_streaming": { "type": "boolean" }
+  }
+}

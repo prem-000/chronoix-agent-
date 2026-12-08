@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "ds_workspace_v1",
+  "dataset_version": "1.0.0",
+  "category": "workspace",
+  "description": "Golden test cases for workspace stack detection, architecture, and evidence grounding.",
+  "cases": [
+    {
+      "schema_version": "1.0.0",
+      "case_id": "ws_case_001",
+      "category": "workspace",
+      "dataset_version": "1.0.0",
+      "input": "Identify the primary runtime, language, and HTTP framework in this project.",
+      "expected_facts": ["TypeScript", "Hono"],
+      "expected_evidence_paths": ["package.json", "tsconfig.json"],
+      "acceptable_criteria": ["Cites package.json or tsconfig.json"],
+      "unacceptable_claims": ["Django", "FastAPI", "PostgreSQL"]
+    },
+    {
+      "schema_version": "1.0.0",
+      "case_id": "ws_case_002",
+      "category": "question_answer",
+      "dataset_version": "1.0.0",
+      "input": "Explain where the server entrypoint is defined.",
+      "expected_facts": ["src/index.ts"],
+      "expected_evidence_paths": ["src/index.ts"],
+      "acceptable_criteria": ["References src/index.ts with line numbers"],
+      "unacceptable_claims": ["main.py"]
+    }
+  ]
+}

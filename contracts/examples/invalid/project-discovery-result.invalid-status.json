@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "status": "UNKNOWN_STATUS",
+  "projectName": "QUALIX",
+  "workspaceId": null,
+  "projectRoot": null,
+  "detectedLanguage": null,
+  "detectedFramework": null,
+  "projectType": null,
+  "matchMethod": "none",
+  "matchScore": 0,
+  "evidenceFiles": [],
+  "candidateProjects": [],
+  "warnings": []
+}

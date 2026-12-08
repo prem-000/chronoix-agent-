@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/conversation-message.schema.json",
+  "title": "ConversationMessage",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "conversation_id",
+    "role",
+    "content",
+    "metadata",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "id": {
+      "$ref": "common.defs.schema.json#/$defs/MessageId"
+    },
+    "conversation_id": {
+      "$ref": "common.defs.schema.json#/$defs/ConversationId"
+    },
+    "role": {
+      "type": "string",
+      "enum": ["user", "assistant"]
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    }
+  }
+}

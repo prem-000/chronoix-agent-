@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 635" width="1200" height="635" role="img" aria-label="Chronix — Memory &amp; Continuous Learning">
+  <defs>
+    <style>
+      .t-title { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 700; fill: #f8fafc; }
+      .t-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .t-group { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+      .t-head { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; fill: #f8fafc; }
+      .t-body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .t-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; font-size: 10.5px; fill: #cbd5e1; }
+      .t-edge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10.5px; font-weight: 500; fill: #cbd5e1; }
+      .t-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="635" fill="#0f172a" rx="12"/>
+  <text x="32" y="40" class="t-title">Chronix — Memory &amp; Continuous Learning</text>
+  <text x="32" y="60" class="t-sub">Three-tier storage, evidence-gated learning pipeline, secret scanning, and mandatory currency checks</text>
+  <line x1="32" y1="74" x2="1168" y2="74" stroke="#334155" stroke-width="1"/>
+  <rect x="32" y="95" width="1136" height="130" rx="10" fill="#164e63" fill-opacity="0.22" stroke="#0891b2" stroke-width="1.5"/>
+<text x="46" y="117" class="t-group" fill="#67e8f9">1. Three-Tier Memory Architecture (No LLM Retraining)</text>
+<path d="M 52 140 A 170.0 8 0 0 1 392 140 L 392 200 A 170.0 8 0 0 1 52 200 Z" fill="#164e63" fill-opacity="0.9" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<ellipse cx="222.0" cy="140" rx="170.0" ry="8" fill="#164e63" stroke="#0891b2" stroke-width="1.5"/>
+<text x="222.0" y="170.0" text-anchor="middle" class="t-head">Task Memory (Redis)</text>
+<text x="222.0" y="186.0" text-anchor="middle" class="t-body">TTL: min-hrs · TaskState &amp; Checkpoints</text>
+<path d="M 430 140 A 170.0 8 0 0 1 770 140 L 770 200 A 170.0 8 0 0 1 430 200 Z" fill="#064e3b" fill-opacity="0.9" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<ellipse cx="600.0" cy="140" rx="170.0" ry="8" fill="#064e3b" stroke="#059669" stroke-width="1.5"/>
+<text x="600.0" y="170.0" text-anchor="middle" class="t-head">Workspace Memory (SQLite)</text>
+<text x="600.0" y="186.0" text-anchor="middle" class="t-body">Project lifetime · Index, Stack, Decisions</text>
+<path d="M 808 140 A 170.0 8 0 0 1 1148 140 L 1148 200 A 170.0 8 0 0 1 808 200 Z" fill="#1e3a8a" fill-opacity="0.9" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<ellipse cx="978.0" cy="140" rx="170.0" ry="8" fill="#1e3a8a" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="978.0" y="170.0" text-anchor="middle" class="t-head">Permanent Knowledge (Postgres + pgvector)</text>
+<text x="978.0" y="186.0" text-anchor="middle" class="t-body">Validated, Failed, Unresolved + Vectors</text>
+<rect x="32" y="250" width="1136" height="175" rx="10" fill="#312e81" fill-opacity="0.22" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="46" y="272" class="t-group" fill="#c7d2fe">2. Learning Pipeline (Write Path)</text>
+<rect x="52" y="305" width="150" height="64" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="127.0" y="329" text-anchor="middle" class="t-head">Task Result</text>
+<text x="127.0" y="345" text-anchor="middle" class="t-body">Evidence + Exec</text>
+<rect x="225" y="305" width="160" height="64" rx="8" fill="#312e81" fill-opacity="0.88" stroke="#4f46e5" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="305.0" y="329" text-anchor="middle" class="t-head">Extract Findings</text>
+<text x="305.0" y="345" text-anchor="middle" class="t-body">Sources + Versions</text>
+<polygon points="465,301 530,337 465,373 400,337" fill="#78350f" fill-opacity="0.9" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="465" y="341" text-anchor="middle" class="t-head">Evidence?</text>
+<rect x="565" y="275" width="155" height="38" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="642.5" y="298.0" text-anchor="middle" class="t-head">validated (reusable)</text>
+<rect x="565" y="320" width="155" height="38" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="642.5" y="343.0" text-anchor="middle" class="t-head">failed (warn only)</text>
+<rect x="565" y="365" width="155" height="38" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="642.5" y="388.0" text-anchor="middle" class="t-head">unresolved (hints)</text>
+<rect x="760" y="305" width="170" height="64" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="845.0" y="329" text-anchor="middle" class="t-head">Secret &amp; PII Scan</text>
+<text x="845.0" y="345" text-anchor="middle" class="t-body">Block on detection</text>
+<rect x="965" y="305" width="180" height="64" rx="8" fill="#1e3a8a" fill-opacity="0.88" stroke="#1d4ed8" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1055.0" y="329" text-anchor="middle" class="t-head">Dedupe / Merge</text>
+<text x="1055.0" y="345" text-anchor="middle" class="t-body">Link conflicts; store</text>
+<line x1="202" y1="337" x2="225" y2="337" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="385" y1="337" x2="400" y2="337" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="530" y1="325" x2="565" y2="294" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<rect x="530.1" y="292.5" width="34.8" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="547.5" y="303.5" text-anchor="middle" class="t-edge">pass</text>
+<line x1="530" y1="337" x2="565" y2="339" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+<rect x="530.1" y="321.0" width="34.8" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="547.5" y="332.0" text-anchor="middle" class="t-edge">fail</text>
+<line x1="530" y1="350" x2="565" y2="384" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<rect x="530.1" y="350.0" width="34.8" height="15" rx="4" fill="#0f172a" fill-opacity="0.9"/>
+<text x="547.5" y="361.0" text-anchor="middle" class="t-edge">weak</text>
+<line x1="720" y1="294" x2="760" y2="325" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="720" y1="339" x2="760" y2="337" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="720" y1="384" x2="760" y2="350" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="930" y1="337" x2="965" y2="337" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="32" y="450" width="1136" height="160" rx="10" fill="#064e3b" fill-opacity="0.22" stroke="#059669" stroke-width="1.5"/>
+<text x="46" y="472" class="t-group" fill="#6ee7b7">3. Retrieval &amp; Mandatory Currency Check (Read Path)</text>
+<rect x="52" y="495" width="210" height="74" rx="8" fill="#164e63" fill-opacity="0.88" stroke="#0891b2" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="157.0" y="517" text-anchor="middle" class="t-head">Hybrid Retrieval</text>
+<text x="157.0" y="533" text-anchor="middle" class="t-body">BM25 + pgvector</text>
+<text x="157.0" y="547" text-anchor="middle" class="t-body">Scoped by lang/pkg/proj</text>
+<rect x="305" y="495" width="220" height="74" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="415.0" y="517" text-anchor="middle" class="t-head">Currency Check</text>
+<text x="415.0" y="533" text-anchor="middle" class="t-body">Compare observed versions</text>
+<text x="415.0" y="547" text-anchor="middle" class="t-body">Check now &gt; revalidate_after</text>
+<rect x="575" y="488" width="130" height="88" rx="8" fill="#064e3b" fill-opacity="0.88" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="640.0" y="510" text-anchor="middle" class="t-head">current</text>
+<text x="640.0" y="526" text-anchor="middle" class="t-body">Reuse + cite</text>
+<text x="640.0" y="540" text-anchor="middle" class="t-body">last_verified</text>
+<rect x="720" y="488" width="135" height="88" rx="8" fill="#78350f" fill-opacity="0.88" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="787.5" y="510" text-anchor="middle" class="t-head">stale</text>
+<text x="787.5" y="526" text-anchor="middle" class="t-body">Trigger research</text>
+<text x="787.5" y="540" text-anchor="middle" class="t-body">revalidation</text>
+<rect x="870" y="488" width="140" height="88" rx="8" fill="#581c87" fill-opacity="0.88" stroke="#9333ea" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="940.0" y="510" text-anchor="middle" class="t-head">conflicting</text>
+<text x="940.0" y="526" text-anchor="middle" class="t-body">Surface both</text>
+<text x="940.0" y="540" text-anchor="middle" class="t-body">with evidence</text>
+<rect x="1025" y="488" width="125" height="88" rx="8" fill="#881337" fill-opacity="0.88" stroke="#e11d48" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1087.5" y="510" text-anchor="middle" class="t-head">failed</text>
+<text x="1087.5" y="526" text-anchor="middle" class="t-body">Warn user;</text>
+<text x="1087.5" y="540" text-anchor="middle" class="t-body">never promote</text>
+<line x1="262" y1="532" x2="305" y2="532" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="525" y1="520" x2="575" y2="520" stroke="#10b981" stroke-width="1.6" marker-end="url(#arrow-emerald)"/>
+<line x1="525" y1="530" x2="720" y2="530" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<line x1="525" y1="540" x2="870" y2="540" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="525" y1="550" x2="1025" y2="550" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrow-rose)"/>
+
+</svg>

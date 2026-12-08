@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "plan_01JE6A1B2C3D4E5F6G7H8J9K0M",
+  "conversation_id": "conv_01JE6A1B2C3D4E5F6G7H8J9K0N",
+  "task_id": "task_01JE6A1B2C3D4E5F6G7H8J9K0Q",
+  "goal": "Summarize workspace architecture",
+  "status": "active",
+  "steps": [
+    {
+      "schema_version": "1.0.0",
+      "step_id": "step_01JE6A1B2C3D4E5F6G7H8J9K0M",
+      "index": 0,
+      "title": "Detect project stack and manifests",
+      "agent": "workspace",
+      "status": "in_progress"
+    }
+  ],
+  "created_at": "2026-12-03T16:30:00.000Z",
+  "updated_at": "2026-12-03T16:30:00.000Z"
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/evaluation-report.schema.json",
+  "title": "EvaluationReport",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "dataset_version",
+    "algorithm_version",
+    "passed",
+    "summary_metrics",
+    "results",
+    "findings",
+    "duration_ms",
+    "limitations",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.defs.schema.json#/$defs/SchemaVersion" },
+    "evaluation_id": { "$ref": "common.defs.schema.json#/$defs/EvaluationId" },
+    "conversation_id": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/ConversationId" },
+        { "type": "null" }
+      ]
+    },
+    "run_id": {
+      "oneOf": [
+        { "$ref": "common.defs.schema.json#/$defs/RunId" },
+        { "type": "null" }
+      ]
+    },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "algorithm_version": { "type": "string", "minLength": 1 },
+    "passed": { "type": "boolean" },
+    "summary_metrics": {
+      "type": "array",
+      "items": { "$ref": "evaluation-metric.schema.json" }
+    },
+    "results": {
+      "type": "array",
+      "items": { "$ref": "evaluation-result.schema.json" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "evaluation-finding.schema.json" }
+    },
+    "baseline_comparison": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["baseline_id", "regressions", "deltas"],
+          "additionalProperties": false,
+          "properties": {
+            "baseline_id": { "type": "string" },
+            "regressions": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "deltas": {
+              "type": "object",
+              "additionalProperties": { "type": "number" }
+            }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "duration_ms": { "type": "number", "minimum": 0 },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "created_at": { "$ref": "common.defs.schema.json#/$defs/Timestamp" }
+  }
+}

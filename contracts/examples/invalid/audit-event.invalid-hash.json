@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "id": "aud_01JE6A1B2C3D4E5F6G7H8J9K0M",
+  "seq": 1,
+  "timestamp_utc": "2026-12-03T16:30:00.000Z",
+  "timestamp_local": "2026-12-03T22:00:00+05:30",
+  "timezone": "Asia/Kolkata",
+  "trace_id": "task_01JE6A1B2C3D4E5F6G7H8J9K0N",
+  "actor": {
+    "type": "user",
+    "id": "local_session"
+  },
+  "action": "fs.read",
+  "target": "ws_01JE6A1B2C3D4E5F6G7H8J9K0P:README.md",
+  "outcome": "allowed",
+  "details": {},
+  "prev_hash": "not-a-valid-sha256",
+  "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

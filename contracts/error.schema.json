@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/error.schema.json",
+  "title": "ApiErrorEnvelope",
+  "type": "object",
+  "required": ["schema_version", "error"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "trace_id"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "validation_error",
+            "unauthorized",
+            "forbidden_path",
+            "write_denied",
+            "workspace_not_found",
+            "github_rate_limited",
+            "github_unavailable",
+            "registry_unavailable",
+            "package_not_found",
+            "llm_unavailable",
+            "schema_violation",
+            "experiment_not_approved",
+            "sandbox_failed",
+            "cleanup_failed",
+            "ownership_unclear",
+            "not_found",
+            "conflict",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trace_id": {
+          "$ref": "common.defs.schema.json#/$defs/TraceId"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

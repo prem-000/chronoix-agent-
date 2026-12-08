@@ -1,0 +1,391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/repository-candidate.schema.json",
+  "title": "Repository candidate",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "full_name",
+    "url",
+    "evidence_retrieved_at",
+    "activity",
+    "license",
+    "status"
+  ],
+  "additionalProperties": false,
+  "description": "Every metadata field is retrieved-with-timestamp or explicitly unavailable. Search time and repository update time are separate.",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "full_name": {
+      "type": "string",
+      "pattern": "^[^/]+/[^/]+$"
+    },
+    "url": {
+      "$ref": "common.defs.schema.json#/$defs/Url"
+    },
+    "description": {
+      "$ref": "common.defs.schema.json#/$defs/RetrievableString"
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "partially_verified",
+        "unverified"
+      ],
+      "description": "unverified candidates cannot be a top recommendation without user override."
+    },
+    "evidence_retrieved_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "activity": {
+      "type": "object",
+      "required": [
+        "latest_commit_at",
+        "latest_release",
+        "pushed_at",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "latest_commit_at": {
+          "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp"
+        },
+        "latest_release": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "tag",
+                "published_at",
+                "retrieved_at"
+              ],
+              "properties": {
+                "tag": {
+                  "type": "string"
+                },
+                "published_at": {
+                  "$ref": "common.defs.schema.json#/$defs/Timestamp"
+                },
+                "retrieved_at": {
+                  "$ref": "common.defs.schema.json#/$defs/Timestamp"
+                },
+                "url": {
+                  "$ref": "common.defs.schema.json#/$defs/Url"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "const": "no_releases"
+                },
+                "retrieved_at": {
+                  "$ref": "common.defs.schema.json#/$defs/Timestamp"
+                }
+              }
+            },
+            {
+              "$ref": "common.defs.schema.json#/$defs/Unavailable"
+            }
+          ]
+        },
+        "pushed_at": {
+          "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp"
+        },
+        "updated_at": {
+          "$ref": "common.defs.schema.json#/$defs/RetrievableTimestamp"
+        },
+        "open_issues": {
+          "$ref": "common.defs.schema.json#/$defs/RetrievableInteger"
+        },
+        "recent_issue_activity": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "window_days",
+                "issues_opened",
+                "issues_closed",
+                "retrieved_at"
+              ],
+              "properties": {
+                "window_days": {
+                  "type": "integer"
+                },
+                "issues_opened": {
+                  "type": "integer"
+                },
+                "issues_closed": {
+                  "type": "integer"
+                },
+                "retrieved_at": {
+                  "$ref": "common.defs.schema.json#/$defs/Timestamp"
+                }
+              }
+            },
+            {
+              "$ref": "common.defs.schema.json#/$defs/Unavailable"
+            }
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      }
+    },
+    "community": {
+      "type": "object",
+      "properties": {
+        "stars": {
+          "$ref": "common.defs.schema.json#/$defs/RetrievableInteger"
+        },
+        "forks": {
+          "$ref": "common.defs.schema.json#/$defs/RetrievableInteger"
+        }
+      }
+    },
+    "license": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "spdx_id",
+            "verified",
+            "retrieved_at"
+          ],
+          "properties": {
+            "spdx_id": {
+              "type": "string"
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source_url": {
+              "$ref": "common.defs.schema.json#/$defs/Url"
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "dependencies": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "retrieved_at",
+            "packages"
+          ],
+          "properties": {
+            "retrieved_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "source": {
+              "enum": [
+                "sbom",
+                "manifest",
+                "lockfile"
+              ]
+            },
+            "packages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "security": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "checked_at",
+            "advisories"
+          ],
+          "properties": {
+            "checked_at": {
+              "$ref": "common.defs.schema.json#/$defs/Timestamp"
+            },
+            "advisories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "severity"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "severity": {
+                    "enum": [
+                      "low",
+                      "moderate",
+                      "high",
+                      "critical",
+                      "unknown"
+                    ]
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "$ref": "common.defs.schema.json#/$defs/Url"
+                  },
+                  "affects_version": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "note": {
+              "type": "string",
+              "description": "e.g. 'No known advisories found as of <timestamp>'. Absence is not proof of safety."
+            }
+          }
+        },
+        {
+          "$ref": "common.defs.schema.json#/$defs/Unavailable"
+        }
+      ]
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "result"
+            ],
+            "properties": {
+              "name": {
+                "enum": [
+                  "runtime_version",
+                  "peer_dependencies",
+                  "license",
+                  "module_system",
+                  "framework_fit"
+                ]
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "warn",
+                  "unknown"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+                }
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "freshness": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "$ref": "common.defs.schema.json#/$defs/Unavailable"
+            }
+          ]
+        },
+        "quality": {
+          "type": "object",
+          "properties": {
+            "maintenance": {
+              "type": "number"
+            },
+            "community": {
+              "type": "number"
+            },
+            "documentation": {
+              "type": "number"
+            },
+            "tests": {
+              "type": "number"
+            },
+            "license_clarity": {
+              "type": "number"
+            },
+            "advisories": {
+              "type": "number"
+            }
+          }
+        },
+        "final": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "source_links": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/Url"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/EvidenceRef"
+      }
+    }
+  }
+}

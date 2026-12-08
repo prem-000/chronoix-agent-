@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/agent-message.schema.json",
+  "title": "AgentMessage",
+  "description": "Inter-agent AgentTask, AgentResult, and Plan message envelope with OrchestrationIntent.",
+  "oneOf": [
+    { "$ref": "#/$defs/AgentTask" },
+    { "$ref": "#/$defs/AgentResult" },
+    { "$ref": "#/$defs/PlanMessage" }
+  ],
+  "$defs": {
+    "Intent": {
+      "$ref": "common.defs.schema.json#/$defs/OrchestrationIntent"
+    },
+    "AgentTask": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "task_id",
+        "step_id",
+        "agent",
+        "input",
+        "constraints",
+        "context_refs",
+        "trace_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+        },
+        "kind": {
+          "const": "agent_task"
+        },
+        "task_id": {
+          "$ref": "common.defs.schema.json#/$defs/TaskId"
+        },
+        "step_id": {
+          "$ref": "common.defs.schema.json#/$defs/StepId"
+        },
+        "agent": {
+          "$ref": "common.defs.schema.json#/$defs/AgentName"
+        },
+        "input": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "constraints": {
+          "type": "object",
+          "required": ["allowed_tools"],
+          "additionalProperties": true,
+          "properties": {
+            "max_tokens": { "type": "integer", "minimum": 0 },
+            "timeout_ms": { "type": "integer", "minimum": 1 },
+            "allowed_tools": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "context_refs": {
+          "type": "array",
+          "items": { "$ref": "common.defs.schema.json#/$defs/EvidenceId" }
+        },
+        "trace_id": {
+          "$ref": "common.defs.schema.json#/$defs/TraceId"
+        }
+      }
+    },
+    "AgentResult": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "task_id",
+        "step_id",
+        "agent",
+        "status",
+        "output",
+        "evidence_refs",
+        "uncertainties",
+        "needs",
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+        },
+        "kind": {
+          "const": "agent_result"
+        },
+        "task_id": {
+          "$ref": "common.defs.schema.json#/$defs/TaskId"
+        },
+        "step_id": {
+          "$ref": "common.defs.schema.json#/$defs/StepId"
+        },
+        "agent": {
+          "$ref": "common.defs.schema.json#/$defs/AgentName"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed", "blocked", "partial"]
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "$ref": "common.defs.schema.json#/$defs/EvidenceId" }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "needs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "usage": {
+          "$ref": "common.defs.schema.json#/$defs/UsageStats"
+        },
+        "errors": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "PlanMessage": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "plan_id",
+        "task_id",
+        "intent",
+        "goal",
+        "steps",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+        },
+        "kind": {
+          "const": "plan"
+        },
+        "plan_id": {
+          "$ref": "common.defs.schema.json#/$defs/PlanId"
+        },
+        "task_id": {
+          "$ref": "common.defs.schema.json#/$defs/TaskId"
+        },
+        "intent": {
+          "$ref": "#/$defs/Intent"
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "plan-step.schema.json"
+          }
+        },
+        "created_at": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        }
+      }
+    }
+  }
+}

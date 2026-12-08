@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "conversation_id": "conv_01JE6A1B2C3D4E5F6G7H8J9K0N",
+  "message": {
+    "content": "Explain the workspace dependencies."
+  },
+  "workspace_context": {
+    "workspace_id": "ws_01JE6A1B2C3D4E5F6G7H8J9K0P"
+  },
+  "metadata": {
+    "use_memory": true
+  }
+}

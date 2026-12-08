@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "ds_retrieval_v1",
+  "dataset_version": "1.0.0",
+  "category": "retrieval",
+  "description": "Graded relevance test cases for lexical retrieval Recall@K, Precision@K, MRR, and NDCG@K.",
+  "cases": [
+    {
+      "schema_version": "1.0.0",
+      "case_id": "ret_case_001",
+      "category": "retrieval",
+      "dataset_version": "1.0.0",
+      "input": "createServer health",
+      "expected_facts": ["src/index.ts"],
+      "expected_evidence_paths": ["src/index.ts"],
+      "unacceptable_claims": []
+    }
+  ]
+}

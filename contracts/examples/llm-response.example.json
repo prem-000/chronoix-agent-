@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "provider_id": "openai_compat_a",
+  "model": "gpt-4o-mini",
+  "content": "The workspace uses Node.js with TypeScript and Hono.",
+  "finish_reason": "stop",
+  "usage": {
+    "tokens_in": 42,
+    "tokens_out": 15
+  },
+  "latency_ms": 120,
+  "attempted_providers": ["openai_compat_a"]
+}

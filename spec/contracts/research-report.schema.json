@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chronix.local/contracts/research-report.schema.json",
+  "title": "Research report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "research_report_id",
+    "task_id",
+    "search_record",
+    "candidates",
+    "ranking",
+    "completed_at"
+  ],
+  "additionalProperties": false,
+  "description": "search_record.search_timestamp (when we searched) and per-candidate activity timestamps (when the repo changed) are always distinct.",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.defs.schema.json#/$defs/SchemaVersion"
+    },
+    "research_report_id": {
+      "$ref": "common.defs.schema.json#/$defs/ResearchReportId"
+    },
+    "task_id": {
+      "$ref": "common.defs.schema.json#/$defs/TaskId"
+    },
+    "trace_id": {
+      "$ref": "common.defs.schema.json#/$defs/TraceId"
+    },
+    "search_record": {
+      "$ref": "common.defs.schema.json#/$defs/SearchRecord"
+    },
+    "completed_at": {
+      "$ref": "common.defs.schema.json#/$defs/Timestamp"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "repository-candidate.schema.json"
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "full_name",
+          "reason"
+        ],
+        "properties": {
+          "full_name": {
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "archived",
+              "license_denied",
+              "language_mismatch",
+              "outside_freshness_window",
+              "not_resolvable",
+              "low_relevance",
+              "duplicate"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ranking": {
+      "type": "object",
+      "required": [
+        "method",
+        "weights"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "examples": [
+            "bm25+vector>rrf>mmr>cross_encoder"
+          ]
+        },
+        "weights": {
+          "type": "object",
+          "required": [
+            "relevance",
+            "freshness",
+            "quality"
+          ],
+          "properties": {
+            "relevance": {
+              "type": "number"
+            },
+            "freshness": {
+              "type": "number"
+            },
+            "quality": {
+              "type": "number"
+            }
+          }
+        },
+        "freshness_half_life_days": {
+          "type": "number"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "full_names, best first"
+        },
+        "explanation": {
+          "type": "string"
+        }
+      }
+    },
+    "partial": {
+      "type": "boolean",
+      "default": false
+    },
+    "rate_limit": {
+      "type": "object",
+      "properties": {
+        "limited": {
+          "type": "boolean"
+        },
+        "reset_at": {
+          "$ref": "common.defs.schema.json#/$defs/Timestamp"
+        },
+        "remaining": {
+          "type": "integer"
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.defs.schema.json#/$defs/Evidence"
+      }
+    }
+  }
+}
